@@ -1,0 +1,19 @@
+# FORENSIX TODO
+
+## Completed (Phases 1–4)
+- [x] Decompress Microsoft MASM 6.11 (`ML.EXE`, `ML.ERR`, `MASM.EXE`, `DOSXNT.EXE`, `DOSXNT.386`) into `C:\MASM\` via `DISK1\DECOMP.EXE`.
+- [x] Verify `ml /?` inside DOSBox Staging 0.83.0 with `C:` (TurboCPP), `D:` (`C:\project\FORENSIX`), `E:` (`C:\MASM`).
+- [x] Initialize isolated Git repository in `C:\project\FORENSIX` with `.gitignore`.
+- [x] Promote `forensix_master_development_plan.md` to `plan.md`, organize 8 docs into `DOCS\`, reconcile `INTEGRTY.H` and MASM 6.11 (`/c /Cx /Zm`), and create `DOCS\limitations.md`, `CHANGELOG.md`, `README.md`.
+- [x] Create DOS 8.3 directories (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`), `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT`.
+- [x] **Phase 4 Hard Gate (Milestone 1):** Cleanly assembled `M1TEST\ADD86.ASM`, compiled `M1TEST\TEST.C`, linked `TEST.EXE`, and verified `STATUS: PASS` in DOSBox Staging 0.83.0.
+
+## Next Actions (Phase 5 — Awaiting Approval)
+- [ ] Module 1: Evidence Manager (`INCLUDE\EVIDENCE.H`, `SRC\EVIDENCE.C`) — read-only `"rb"`, 32-bit offsets, 4,096-byte chunk reader.
+- [ ] Module 2: Hexadecimal Analyzer (`SRC\HEXVIEW.C`) — 16-byte hex/ASCII display, paging, jump-to-offset, byte search.
+- [ ] Module 3: MASM Signature Scanner (`INCLUDE\SCANNER.H`, `SRC\SIGSCAN.C`, `ASM\SCANNER.ASM`, `ASM\BITOPS.ASM`) — BMP/JPEG/PDF/PNG/ZIP, 16-byte cross-chunk overlap, C vs. MASM parity check.
+- [ ] Module 4: File Carving & Recovery (`INCLUDE\CARVING.H`, `SRC\CARVING.C`) — contiguous BMP/JPEG/PDF validation and extraction to `RECOVER\`.
+- [ ] Module 5: Integrity Verification (`INCLUDE\INTEGRTY.H`, `SRC\CRCMGR.C`, `ASM\CRC16.ASM`) — CRC-16/ARC (`0xA001`), verify `"123456789"` == `0xBB3D` on both C and MASM.
+- [ ] Module 6: FAT12/FAT16 Analyzer (`INCLUDE\FAT.H`, `SRC\FAT16.C`) — BPB parsing, cluster-count FAT12/16 classification, root dir & `0xE5` deleted-entry candidates.
+- [ ] Module 7: Forensic Report Generator (`SRC\REPORTER.C`) — plain-text report export to `REPORTS\`.
+- [ ] Module 8: DOS User Interface (`SRC\MAIN.C`, `SRC\MENU.C`) — 8-option 80x25 text menu.

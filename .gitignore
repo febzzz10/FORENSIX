@@ -1,0 +1,19 @@
+# Build artifacts
+BUILD/*.OBJ
+BUILD/*.EXE
+BUILD/*.MAP
+BUILD/*.obj
+BUILD/*.exe
+BUILD/*.map
+M1TEST/*.OBJ
+M1TEST/*.EXE
+M1TEST/*.obj
+M1TEST/*.exe
+*.BAK
+*.bak
+
+# Runtime outputs
+RECOVER/*
+!RECOVER/.gitkeep
+REPORTS/*
+!REPORTS/.gitkeep

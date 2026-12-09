@@ -1,0 +1,27 @@
+# CHANGELOG
+
+All notable verified changes to **FORENSIX** are recorded here chronologically.
+
+---
+
+## [0.1.0] - 2026-12-10 — Toolchain Setup, Phase 2–3 Contract Lock & Phase 4 Hard Gate
+
+### Environment & Toolchain
+- Verified **DOSBox Staging 0.83.0** (`--noprimaryconf --conf`) and **Turbo C++ 3.0** (`TCC.EXE`, `TLINK.EXE`, `C0S.OBJ`, `CS.LIB`).
+- Decompressed **Microsoft MASM 6.11** (`ML.EXE`, `ML.ERR`, `MASM.EXE`, `DOSXNT.EXE`, `DOSXNT.386`) from local installer via `DISK1\DECOMP.EXE` into `C:\MASM\`.
+- Verified `ml /?` inside DOSBox Staging 0.83.0 using mounts `C:` (TurboCPP), `D:` (`C:\project\FORENSIX`), `E:` (`C:\MASM`).
+- Initialized isolated Git repository inside `C:\project\FORENSIX` with `.gitignore` excluding build artifacts and runtime output directories (`RECOVER\*`, `REPORTS\*`).
+
+### Documentation & Project Structure
+- Promoted `forensix_master_development_plan.md` to `plan.md`.
+- Organized project documentation into `DOCS\` (`architecture.md`, `testing.md`, `user-manual.md`, `limitations.md`, `module_documentation.md`, `algorithms_and_technical_specifications.md`, `problem_statement.md`, `project_abstract.md`, `project_objectives.md`).
+- Reconciled DOS 8.3 header naming (`integrity.h` -> `INTEGRTY.H`) and toolchain references (`Microsoft MASM 6.11`, 16-bit OMF, `/c /Cx /Zm`) across documentation.
+- Created DOS 8.3 directory tree: `SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`.
+
+### Shared Headers & Build System
+- Created `INCLUDE\FORENSIC.H` (C89 fixed types `BYTE`, `WORD`, `DWORD`, buffer/overlap constants, error codes, shared structs).
+- Created `INCLUDE\ASMAPI.H` (frozen `SMALL`-model `cdecl` prototypes for `SCANNER.ASM`, `CRC16.ASM`, and `BITOPS.ASM`).
+- Created `BUILD.BAT` targeting Turbo C 3.0 (`tcc -c -ms`) + MASM 6.11 (`ml /c /Cx /Zm`).
+
+### Phase 4 Hard Gate (Milestone 1)
+- Built and verified `M1TEST\ADD86.ASM` + `M1TEST\TEST.C` inside DOSBox Staging 0.83.0 (`TEST.EXE` passed all checks).
