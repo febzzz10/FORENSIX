@@ -8,9 +8,9 @@
 - [x] Create DOS 8.3 directories (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`), `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT`.
 - [x] **Phase 4 Hard Gate (Milestone 1):** Cleanly assembled `M1TEST\ADD86.ASM`, compiled `M1TEST\TEST.C`, linked `TEST.EXE`, and verified `STATUS: PASS` in DOSBox Staging 0.83.0.
 - [x] **Phase 5, Module 1 (Evidence Manager):** Implemented `INCLUDE\EVIDENCE.H`, `SRC\EVIDENCE.C`, and `SRC\TEST_EV.C`; verified 8/8 tests passing in DOSBox Staging 0.83.0.
+- [x] **Phase 5, Module 2 (Hexadecimal Analyzer):** Implemented `INCLUDE\HEXVIEW.H`, `SRC\HEXVIEW.C`, and `SRC\TEST_HEX.C`; verified 8/8 tests passing in DOSBox Staging 0.83.0 (max line width 77 chars, cross-4KB boundary search verified).
 
-## Next Actions (Phase 5 — Awaiting Approval for Module 2)
-- [ ] Module 2: Hexadecimal Analyzer (`SRC\HEXVIEW.C`) — 16-byte hex/ASCII display, paging, jump-to-offset, byte search.
+## Next Actions (Phase 5 — Awaiting Approval for Module 3)
 - [ ] Module 3: MASM Signature Scanner (`INCLUDE\SCANNER.H`, `SRC\SIGSCAN.C`, `ASM\SCANNER.ASM`, `ASM\BITOPS.ASM`) — BMP/JPEG/PDF/PNG/ZIP, 16-byte cross-chunk overlap, C vs. MASM parity check.
 - [ ] Module 4: File Carving & Recovery (`INCLUDE\CARVING.H`, `SRC\CARVING.C`) — contiguous BMP/JPEG/PDF validation and extraction to `RECOVER\`.
 - [ ] Module 5: Integrity Verification (`INCLUDE\INTEGRTY.H`, `SRC\CRCMGR.C`, `ASM\CRC16.ASM`) — CRC-16/ARC (`0xA001`), verify `"123456789"` == `0xBB3D` on both C and MASM.

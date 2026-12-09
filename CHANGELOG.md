@@ -4,6 +4,18 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [0.3.0] - 2026-12-10 — Phase 5, Module 2: Hexadecimal Analyzer
+
+### Added
+- `INCLUDE\HEXVIEW.H` & `SRC\HEXVIEW.C` (Member 2): 80-column safe hexadecimal/ASCII dumper (`hex_dump_range`, 77-char rows with partial-row alignment), chunked sliding-overlap byte search (`hex_search_bytes`), and interactive DOS text-mode pager (`hex_interactive_viewer`) accessing evidence exclusively via `EVIDENCE.H`.
+- `SRC\TEST_HEX.C`: Non-interactive 16-bit DOS unit test harness for Module 2.
+
+### Verified
+- Committed Module 1 (`0d75316`).
+- Compiled `SRC\EVIDENCE.C`, `SRC\HEXVIEW.C`, and `SRC\TEST_HEX.C` with `tcc -c -ms -w -IINCLUDE` (0 warnings, 0 errors), linked `BUILD\TEST_HEX.EXE`, and verified in DOSBox Staging 0.83.0 (`8 passed, 0 failed`, `STATUS: PASS`, max line width 77 chars, cross-4KB search at offset 4092 passed).
+
+---
+
 ## [0.2.0] - 2026-12-10 — Phase 5, Module 1: Evidence Manager
 
 ### Added
