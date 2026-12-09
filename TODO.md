@@ -7,9 +7,9 @@
 - [x] Promote `forensix_master_development_plan.md` to `plan.md`, organize 8 docs into `DOCS\`, reconcile `INTEGRTY.H` and MASM 6.11 (`/c /Cx /Zm`), and create `DOCS\limitations.md`, `CHANGELOG.md`, `README.md`.
 - [x] Create DOS 8.3 directories (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`), `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT`.
 - [x] **Phase 4 Hard Gate (Milestone 1):** Cleanly assembled `M1TEST\ADD86.ASM`, compiled `M1TEST\TEST.C`, linked `TEST.EXE`, and verified `STATUS: PASS` in DOSBox Staging 0.83.0.
+- [x] **Phase 5, Module 1 (Evidence Manager):** Implemented `INCLUDE\EVIDENCE.H`, `SRC\EVIDENCE.C`, and `SRC\TEST_EV.C`; verified 8/8 tests passing in DOSBox Staging 0.83.0.
 
-## Next Actions (Phase 5 — Awaiting Approval)
-- [ ] Module 1: Evidence Manager (`INCLUDE\EVIDENCE.H`, `SRC\EVIDENCE.C`) — read-only `"rb"`, 32-bit offsets, 4,096-byte chunk reader.
+## Next Actions (Phase 5 — Awaiting Approval for Module 2)
 - [ ] Module 2: Hexadecimal Analyzer (`SRC\HEXVIEW.C`) — 16-byte hex/ASCII display, paging, jump-to-offset, byte search.
 - [ ] Module 3: MASM Signature Scanner (`INCLUDE\SCANNER.H`, `SRC\SIGSCAN.C`, `ASM\SCANNER.ASM`, `ASM\BITOPS.ASM`) — BMP/JPEG/PDF/PNG/ZIP, 16-byte cross-chunk overlap, C vs. MASM parity check.
 - [ ] Module 4: File Carving & Recovery (`INCLUDE\CARVING.H`, `SRC\CARVING.C`) — contiguous BMP/JPEG/PDF validation and extraction to `RECOVER\`.

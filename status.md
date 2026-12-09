@@ -24,7 +24,7 @@
 | **Phase 2** | Planning & Contract Lock | **Completed** | Isolated Git repo initialized; `plan.md` promoted; 8 docs organized in `DOCS\`; `INTEGRTY.H` & MASM 6.11 (`/c /Cx /Zm`) reconciled; `DOCS\limitations.md`, `CHANGELOG.md`, `README.md`, `status.md`, `TODO.md` synchronized. |
 | **Phase 3** | Project Setup & Shared Headers | **Completed** | DOS 8.3 directories created (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`); `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT` created. |
 | **Phase 4** | C-to-MASM Proof (Hard Gate — Milestone 1) | **Completed (PASS)** | Fresh build & run of `M1TEST\ADD86.ASM` + `M1TEST\TEST.C` in DOSBox Staging 0.83.0 (`sizeof(int) = 2`, `sizeof(long) = 4`, `asm_add(1234, 4321) = 5555`, `STATUS: PASS`). |
-| **Phase 5** | Incremental Module Implementation | **Not Started** | Awaiting user approval after Milestone 1 gate. |
+| **Phase 5** | Incremental Module Implementation | **In Progress** | Module 1 (`EVIDENCE.C`) **Completed (PASS)** — 8/8 unit tests passed in DOSBox (`TEST_EV.EXE`). Next: Module 2 (`HEXVIEW.C`). |
 | **Phase 6** | Full System Integration | **Not Started** | Pending Phase 5. |
 | **Phase 7** | Verification, Negative Testing & Benchmarking | **Not Started** | Pending Phase 6. |
 | **Phase 8** | Final Delivery Packaging | **Not Started** | Pending Phase 7. |
@@ -51,5 +51,36 @@ Turbo Link  Version 5.0 Copyright (c) 1992 Borland International
 sizeof(int)  = 2
 sizeof(long) = 4
 asm_add(1234, 4321) = 5555
+STATUS: PASS
+```
+
+---
+
+## Phase 5, Module 1 (Evidence Manager) — Exact DOSBox Output
+
+Build: `tcc -c -ms -w -IINCLUDE -nBUILD SRC\EVIDENCE.C`, `tcc -c -ms -w -IINCLUDE -nBUILD SRC\TEST_EV.C`, `tcc -ms -eBUILD\TEST_EV.EXE BUILD\TEST_EV.OBJ BUILD\EVIDENCE.OBJ` (0 warnings, 0 errors).
+
+```text
+=== FORENSIX Module 1 Unit Test: EVIDENCE.C ===
+
+[PASS] T1: Open TESTDATA\EVTEST.BIN (size=10000 bytes)
+------------------------------------------------------------
+ EVIDENCE METADATA (READ-ONLY GATEWAY)
+------------------------------------------------------------
+ File Path      : TESTDATA\EVTEST.BIN
+ Access Mode    : Read-Only Binary ("rb")
+ File Size      : 10000 bytes (0x00002710)
+ 4KB Chunks     : 3
+ Current Offset : 0 (0x00000000)
+------------------------------------------------------------
+[PASS] T2a: Chunk 0 (off=0, req=4096, got=4096) pattern OK
+[PASS] T2b: Mid-file (off=4090, req=16, got=16) pattern OK
+[PASS] T2c: Final partial (off=8192, req=4096, got=1808) pattern OK
+[PASS] T3: Read at/past EOF (off=10000 & 15000) -> 0 bytes
+[PASS] T3b: ev_close() zeroed EvidenceCtx cleanly
+[PASS] T4: Empty file TESTDATA\EMPTY.BIN (size=0, read=0)
+[PASS] T5: Missing file (rc=-2) and NULL/empty paths rejected
+
+SUMMARY: 8 passed, 0 failed
 STATUS: PASS
 ```

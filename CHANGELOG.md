@@ -4,6 +4,19 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [0.2.0] - 2026-12-10 — Phase 5, Module 1: Evidence Manager
+
+### Added
+- `INCLUDE\EVIDENCE.H` & `SRC\EVIDENCE.C` (Member 2): Read-only (`"rb"`) evidence gateway with path validation, 32-bit `DWORD` size computation via `fseek`/`ftell`, 4,096-byte chunked reader with EOF/partial-chunk clamping, metadata printer, and safe `ev_close()`.
+- `SRC\TEST_EV.C`: Standalone 16-bit DOS unit test harness for Module 1.
+- `TESTDATA\EVTEST.BIN` (10,000-byte patterned binary fixture) and `TESTDATA\EMPTY.BIN` (0-byte fixture).
+
+### Verified
+- Initial Git baseline committed and tagged `v0.1-milestone1` (`af342b8`).
+- Compiled `SRC\EVIDENCE.C` and `SRC\TEST_EV.C` with `tcc -c -ms -w -IINCLUDE` (0 warnings, 0 errors), linked `BUILD\TEST_EV.EXE`, and executed in DOSBox Staging 0.83.0 (`8 passed, 0 failed`, `STATUS: PASS`).
+
+---
+
 ## [0.1.0] - 2026-12-10 — Toolchain Setup, Phase 2–3 Contract Lock & Phase 4 Hard Gate
 
 ### Environment & Toolchain
