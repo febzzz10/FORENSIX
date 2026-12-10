@@ -4,6 +4,20 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [0.6.0] - 2026-12-10 — Phase 5, Module 5: Integrity Verification Engine
+
+### Added
+- `ASM\CRC16.ASM` (Member 5): Pure `.8086` `SMALL`-model `cdecl` `_asm_crc16_update` implementing reflected CRC-16/ARC (`0xA001`) with NULL/zero-length guards and exact ABI match to `INCLUDE\ASMAPI.H`.
+- `INCLUDE\INTEGRTY.H` & `SRC\CRCMGR.C` (Member 5): C reference `c_crc16_update`, chunked 4 KB `crc16_evidence` (via `EVIDENCE.H`) and `crc16_file` (`"rb"`), `crc16_compare` (`MATCH`/`MISMATCH`), and non-cryptographic integrity report formatting.
+- `SRC\TEST_CRC.C` & `TESTDATA\EVMOD.BIN` (1-bit flipped copy of `EVTEST.BIN` at offset 5000).
+
+### Verified
+- Committed Module 4 (`61c202e`).
+- Assembled `ASM\CRC16.ASM` (`ml /c /Cx /Zm`), compiled `CRCMGR.C` and `TEST_CRC.C` (`tcc -c -ms -w -IINCLUDE`), linked `BUILD\TEST_CRC.EXE` (0 warnings, 0 errors), and verified in DOSBox Staging 0.83.0 (`6 passed, 0 failed`, `STATUS: PASS`).
+- Confirmed `"123456789"` == `0xBB3D` (single & chained, C & MASM), `EVTEST.BIN` == `0xEBE1`, `EVMOD.BIN` == `0xC895` (`MISMATCH`), `EMPTY.BIN` == `0x0000`, and `RECOVER\REC_0001.BMP` == `0x400C`.
+
+---
+
 ## [0.5.0] - 2026-12-10 — Phase 5, Module 4: File Carving & Recovery Engine
 
 ### Added

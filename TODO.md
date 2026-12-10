@@ -11,9 +11,9 @@
 - [x] **Phase 5, Module 2 (Hexadecimal Analyzer):** Implemented `INCLUDE\HEXVIEW.H`, `SRC\HEXVIEW.C`, and `SRC\TEST_HEX.C`; verified 8/8 tests passing in DOSBox Staging 0.83.0 (max line width 77 chars, cross-4KB boundary search verified).
 - [x] **Phase 5, Module 3 (8086 MASM Signature Scanner):** Implemented `ASM\SCANNER.ASM`, `ASM\BITOPS.ASM`, `INCLUDE\SCANNER.H`, `SRC\SIGSCAN.C`, and `SRC\TEST_SIG.C`; verified 5/5 tests passing in DOSBox Staging 0.83.0 with 100% C vs. MASM parity across all 7 signatures (including cross-4KB and cross-8KB boundaries).
 - [x] **Phase 5, Module 4 (File Carving & Recovery):** Implemented `INCLUDE\CARVING.H`, `SRC\CARVING.C`, and `SRC\TEST_CRV.C`; verified 8/8 tests passing in DOSBox Staging 0.83.0, byte-for-byte payload match on Windows, and unchanged source SHA-256.
+- [x] **Phase 5, Module 5 (Integrity Verification):** Implemented `ASM\CRC16.ASM`, `INCLUDE\INTEGRTY.H`, `SRC\CRCMGR.C`, and `SRC\TEST_CRC.C`; verified 6/6 tests passing in DOSBox Staging 0.83.0 (`0xBB3D`, 100% C/MASM parity, 1-bit flip detection).
 
-## Next Actions (Phase 5 — Awaiting Approval for Module 5)
-- [ ] Module 5: Integrity Verification (`INCLUDE\INTEGRTY.H`, `SRC\CRCMGR.C`, `ASM\CRC16.ASM`) — CRC-16/ARC (`0xA001`), verify `"123456789"` == `0xBB3D` on both C and MASM.
+## Next Actions (Phase 5 — Awaiting Approval for Module 6)
 - [ ] Module 6: FAT12/FAT16 Analyzer (`INCLUDE\FAT.H`, `SRC\FAT16.C`) — BPB parsing, cluster-count FAT12/16 classification, root dir & `0xE5` deleted-entry candidates.
 - [ ] Module 7: Forensic Report Generator (`SRC\REPORTER.C`) — plain-text report export to `REPORTS\`.
 - [ ] Module 8: DOS User Interface (`SRC\MAIN.C`, `SRC\MENU.C`) — 8-option 80x25 text menu.

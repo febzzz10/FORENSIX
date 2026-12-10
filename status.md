@@ -24,7 +24,7 @@
 | **Phase 2** | Planning & Contract Lock | **Completed** | Isolated Git repo initialized; `plan.md` promoted; 8 docs organized in `DOCS\`; `INTEGRTY.H` & MASM 6.11 (`/c /Cx /Zm`) reconciled; `DOCS\limitations.md`, `CHANGELOG.md`, `README.md`, `status.md`, `TODO.md` synchronized. |
 | **Phase 3** | Project Setup & Shared Headers | **Completed** | DOS 8.3 directories created (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`); `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT` created. |
 | **Phase 4** | C-to-MASM Proof (Hard Gate — Milestone 1) | **Completed (PASS)** | Fresh build & run of `M1TEST\ADD86.ASM` + `M1TEST\TEST.C` in DOSBox Staging 0.83.0 (`sizeof(int) = 2`, `sizeof(long) = 4`, `asm_add(1234, 4321) = 5555`, `STATUS: PASS`). |
-| **Phase 5** | Incremental Module Implementation | **In Progress** | M1 (`EVIDENCE.C`) PASS (8/8); M2 (`HEXVIEW.C`) PASS (8/8); M3 (`SCANNER.ASM`+`SIGSCAN.C`) PASS (5/5); M4 (`CARVING.C`) **Completed (PASS)** (8/8, byte-for-byte verified). Next: Module 5 (`CRC16.ASM` / `CRCMGR.C`). |
+| **Phase 5** | Incremental Module Implementation | **In Progress** | M1–M4 PASS; M5 (`CRC16.ASM`+`CRCMGR.C`) **Completed (PASS)** (6/6, `0xBB3D` & Python ground truth verified). Next: Module 6 (`FAT16.C`). |
 | **Phase 6** | Full System Integration | **Not Started** | Pending Phase 5. |
 | **Phase 7** | Verification, Negative Testing & Benchmarking | **Not Started** | Pending Phase 6. |
 | **Phase 8** | Final Delivery Packaging | **Not Started** | Pending Phase 7. |
@@ -190,3 +190,23 @@ STATUS: PASS
 Python Windows verification:
 - `RECOVER\REC_0001.BMP` (246 bytes), `RECOVER\REC_0002.JPG` (138 bytes), `RECOVER\REC_0003.PDF` (276 bytes): all 3 byte-for-byte identical to original embedded payloads; zero false files written for rejected candidates.
 - `TESTDATA\CRVTEST.BIN` SHA-256 unchanged before/after (`e27cdf91a5560bb487a8c5a9d96b65c0421f5b56f3b47802f6e96524be74d60c`).
+
+---
+
+## Phase 5, Module 5 (Integrity Verification Engine) — Exact DOSBox Output
+
+Build: `ml /c /Cx /Zm /FoBUILD\CRC16.OBJ ASM\CRC16.ASM`, `tcc -c -ms -w -IINCLUDE` on `CRCMGR.C` & `TEST_CRC.C`, linked `BUILD\TEST_CRC.EXE` (0 warnings, 0 errors).
+
+```text
+=== FORENSIX Module 5 Unit Test: CRC16.ASM + CRCMGR.C ===
+
+[PASS] T1: Standard vector "123456789" -> C=0xBB3D, MASM=0xBB3D (exp 0xBB3D)
+[PASS] T2: Incremental chaining ("1234"+"56789") -> C=0xBB3D, MASM=0xBB3D
+[PASS] T3: NULL/len=0 guards preserve init_crc; EMPTY.BIN -> 0x0000
+[PASS] T4: EVTEST.BIN 4KB chunked CRC -> C=0xEBE1, MASM=0xEBE1 (matches ground truth)
+[PASS] T5: 1-bit flip in chunk 2 detected (EVMOD=0xC895 != EVTEST=0xEBE1)
+[PASS] T6: Recovered file RECOVER\REC_0001.BMP -> 0x400C (matches ground truth)
+
+SUMMARY: 6 passed, 0 failed
+STATUS: PASS
+```
