@@ -24,7 +24,7 @@
 | **Phase 2** | Planning & Contract Lock | **Completed** | Isolated Git repo initialized; `plan.md` promoted; 8 docs organized in `DOCS\`; `INTEGRTY.H` & MASM 6.11 (`/c /Cx /Zm`) reconciled; `DOCS\limitations.md`, `CHANGELOG.md`, `README.md`, `status.md`, `TODO.md` synchronized. |
 | **Phase 3** | Project Setup & Shared Headers | **Completed** | DOS 8.3 directories created (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`); `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT` created. |
 | **Phase 4** | C-to-MASM Proof (Hard Gate — Milestone 1) | **Completed (PASS)** | Fresh build & run of `M1TEST\ADD86.ASM` + `M1TEST\TEST.C` in DOSBox Staging 0.83.0 (`sizeof(int) = 2`, `sizeof(long) = 4`, `asm_add(1234, 4321) = 5555`, `STATUS: PASS`). |
-| **Phase 5** | Incremental Module Implementation | **In Progress** | Module 1 (`EVIDENCE.C`) **Completed (PASS)** (8/8); Module 2 (`HEXVIEW.C`) **Completed (PASS)** (8/8, max 77 cols). Next: Module 3 (`SCANNER.ASM` / `SIGSCAN.C`). |
+| **Phase 5** | Incremental Module Implementation | **In Progress** | M1 (`EVIDENCE.C`) PASS (8/8); M2 (`HEXVIEW.C`) PASS (8/8); M3 (`SCANNER.ASM` + `BITOPS.ASM` + `SIGSCAN.C`) **Completed (PASS)** (5/5, 100% C/MASM parity). Next: Module 4 (`CARVING.C`). |
 | **Phase 6** | Full System Integration | **Not Started** | Pending Phase 5. |
 | **Phase 7** | Verification, Negative Testing & Benchmarking | **Not Started** | Pending Phase 6. |
 | **Phase 8** | Final Delivery Packaging | **Not Started** | Pending Phase 7. |
@@ -115,5 +115,39 @@ Offset    00 01 02 03 04 05 06 07  08 09 0A 0B 0C 0D 0E 0F |0123456789ABCDEF|
 [PASS] T3c: Empty file (0 bytes) handled safely (EOF / not-found)
 
 SUMMARY: 8 passed, 0 failed
+STATUS: PASS
+```
+
+---
+
+## Phase 5, Module 3 (8086 MASM Signature Scanner) — Exact DOSBox Output
+
+Build: `ml /c /Cx /Zm` on `ASM\SCANNER.ASM` & `ASM\BITOPS.ASM`, `tcc -c -ms -w -IINCLUDE` on `EVIDENCE.C`, `SIGSCAN.C`, `TEST_SIG.C`, linked `BUILD\TEST_SIG.EXE` (0 warnings, 0 errors).
+
+```text
+=== FORENSIX Module 3 Unit Test: SCANNER.ASM + BITOPS.ASM + SIGSCAN.C ===
+
+[PASS] T1: asm_find_signature() boundary & guard checks (NULL/0/32768/idx0/end)
+[PASS] T2: BITOPS.ASM (asm_swap16, asm_popcount16, asm_memcmp) all OK
+[PASS] T3: MASM chunked scan detected all 7 signatures (0 dupes, cross-4KB & 8KB OK)
+------------------------------------------------------------
+ SIGNATURE SCAN RESULTS (Engine: 8086 MASM (SCANNER.ASM))
+ Note: Hits below are 'Signature Detected' only (unvalidated)
+------------------------------------------------------------
+ #    Format   Hex Offset   Dec Offset   Status
+ ---- -------- ------------ ------------ ------------------
+ 1    BMP      0x00000000   0            Signature Detected
+ 2    JPEG     0x00000200   512          Signature Detected
+ 3    ZIP      0x00000800   2048         Signature Detected
+ 4    PNG      0x00000FFC   4092         Signature Detected
+ 5    JPEG     0x00001770   6000         Signature Detected
+ 6    JPEG     0x000017D4   6100         Signature Detected
+ 7    PDF      0x00001FFE   8190         Signature Detected
+------------------------------------------------------------
+ Total Signatures Detected: 7
+[PASS] T4: C reference vs. 8086 MASM 100% parity (7/7 identical hits)
+[PASS] T5: Empty file (0 bytes) and all-0x00 buffer returned 0 hits cleanly
+
+SUMMARY: 5 passed, 0 failed
 STATUS: PASS
 ```

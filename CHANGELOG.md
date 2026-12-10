@@ -4,6 +4,20 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [0.4.0] - 2026-12-10 — Phase 5, Module 3: 8086 MASM Signature Scanner
+
+### Added
+- `ASM\SCANNER.ASM` (Member 3): Pure `.8086` `SMALL`-model `cdecl` `_asm_find_signature` using `REPNE SCASB` + `REPE CMPSB` with `ES=DS` preservation, `CLD`, and `length <= 32767` / NULL / zero-length guards.
+- `ASM\BITOPS.ASM` (Member 3): Pure `.8086` `SMALL`-model `cdecl` `_asm_swap16`, `_asm_popcount16`, and `_asm_memcmp`.
+- `INCLUDE\SCANNER.H` & `SRC\SIGSCAN.C` (Member 3): 4,096-byte chunked signature scanner with 16-byte sliding overlap, deduplication, multi-hit-per-chunk support, 5-format signature DB (BMP, JPEG, PDF, PNG, ZIP), and C reference matcher (`c_find_signature`).
+- `SRC\TEST_SIG.C` & `TESTDATA\SIGTEST.BIN` (10,240-byte fixture with 7 embedded signatures including cross-4KB PNG and cross-8KB PDF).
+
+### Verified
+- Committed Module 2 (`2b0f6b2`).
+- Assembled `ASM\SCANNER.ASM` and `ASM\BITOPS.ASM` (`ml /c /Cx /Zm`), compiled `EVIDENCE.C`, `SIGSCAN.C`, `TEST_SIG.C` (`tcc -c -ms -w -IINCLUDE`), linked `BUILD\TEST_SIG.EXE` (0 warnings, 0 errors), and verified in DOSBox Staging 0.83.0 (`5 passed, 0 failed`, `STATUS: PASS`, 100% C vs. 8086 MASM parity).
+
+---
+
 ## [0.3.0] - 2026-12-10 — Phase 5, Module 2: Hexadecimal Analyzer
 
 ### Added
