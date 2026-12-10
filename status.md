@@ -24,7 +24,7 @@
 | **Phase 2** | Planning & Contract Lock | **Completed** | Isolated Git repo initialized; `plan.md` promoted; 8 docs organized in `DOCS\`; `INTEGRTY.H` & MASM 6.11 (`/c /Cx /Zm`) reconciled; `DOCS\limitations.md`, `CHANGELOG.md`, `README.md`, `status.md`, `TODO.md` synchronized. |
 | **Phase 3** | Project Setup & Shared Headers | **Completed** | DOS 8.3 directories created (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`); `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT` created. |
 | **Phase 4** | C-to-MASM Proof (Hard Gate — Milestone 1) | **Completed (PASS)** | Fresh build & run of `M1TEST\ADD86.ASM` + `M1TEST\TEST.C` in DOSBox Staging 0.83.0 (`sizeof(int) = 2`, `sizeof(long) = 4`, `asm_add(1234, 4321) = 5555`, `STATUS: PASS`). |
-| **Phase 5** | Incremental Module Implementation | **In Progress** | M1–M5 PASS; M6 (`FAT16.C`) **Completed (PASS)** (8/8, FAT12/16 cluster-count & `0xE5` verified). Next: Module 7 (`REPORTER.C`). |
+| **Phase 5** | Incremental Module Implementation | **In Progress** | M1–M6 PASS; M7 (`REPORTER.C`) **Completed (PASS)** (3/3, 8 real modules linked via `@.RSP`, `_TEXT`=19.6 KB, `DGROUP`=29.8 KB). Next: Module 8 (`MAIN.C` + `MENU.C`). |
 | **Phase 6** | Full System Integration | **Not Started** | Pending Phase 5. |
 | **Phase 7** | Verification, Negative Testing & Benchmarking | **Not Started** | Pending Phase 6. |
 | **Phase 8** | Final Delivery Packaging | **Not Started** | Pending Phase 7. |
@@ -230,5 +230,24 @@ Build: `tcc -c -ms -w -IINCLUDE -nBUILD SRC\FAT16.C`, `SRC\TEST_FAT.C`, linked `
 [PASS] T3b: Empty 0-byte TESTDATA\EMPTY.BIN rejected cleanly (FX_ERR_FORMAT)
 
 SUMMARY: 8 passed, 0 failed
+STATUS: PASS
+```
+
+---
+
+## Phase 5, Module 7 (Forensic Report Generator) — Exact DOSBox Output
+
+Build: `tcc -c -ms -w -IINCLUDE -nBUILD SRC\REPORTER.C`, `SRC\TEST_RPT.C`, linked via response file (`tcc @rpt.rsp`) against 8 real modules (`EVIDENCE`, `SIGSCAN`, `CARVING`, `CRCMGR`, `FAT16`, `REPORTER`, `SCANNER.ASM`, `CRC16.ASM`, + `TEST_RPT`) — 0 warnings, 0 errors.
+- Note: Multi-object linking in DOS requires a `@file.rsp` response file due to the MS-DOS 127-character command-line limit (will be applied to `BUILD.BAT` in Phase 6).
+- Linker Map (`BUILD\TEST_RPT.MAP`): `_TEXT` (`CODE`) = `04CB6H` (19,638 B / 30.0% of 64 KB); `DGROUP` (`_DATA` + `_BSS` + `_STACK`) = `07446H` (29,766 B / 45.4% of 64 KB).
+
+```text
+=== FORENSIX Module 7 Integration Test: REPORTER.C ===
+
+[PASS] T1: REPORTS\RPT_CRV.TXT generated & verified (ev CRC=0xA46F, 5 hits, 3 carved)
+[PASS] T2: REPORTS\RPT_FAT.TXT generated & verified (FAT12 CRC=0xDB2E, scan/carve unexecuted)
+[PASS] T3: NULL bundle, closed ctx, non-REPORTS path, and missing subdir rejected cleanly
+
+SUMMARY: 3 passed, 0 failed
 STATUS: PASS
 ```

@@ -13,7 +13,7 @@
 - [x] **Phase 5, Module 4 (File Carving & Recovery):** Implemented `INCLUDE\CARVING.H`, `SRC\CARVING.C`, and `SRC\TEST_CRV.C`; verified 8/8 tests passing in DOSBox Staging 0.83.0, byte-for-byte payload match on Windows, and unchanged source SHA-256.
 - [x] **Phase 5, Module 5 (Integrity Verification):** Implemented `ASM\CRC16.ASM`, `INCLUDE\INTEGRTY.H`, `SRC\CRCMGR.C`, and `SRC\TEST_CRC.C`; verified 6/6 tests passing in DOSBox Staging 0.83.0 (`0xBB3D`, 100% C/MASM parity, 1-bit flip detection).
 - [x] **Phase 5, Module 6 (FAT12/FAT16 Analyzer):** Implemented `INCLUDE\FAT.H`, `SRC\FAT16.C`, and `SRC\TEST_FAT.C`; verified 8/8 tests passing in DOSBox Staging 0.83.0 across `FAT12.IMG`, `FAT16.IMG` (cluster-count rule), and `BADFS.IMG`.
+- [x] **Phase 5, Module 7 (Forensic Report Generator):** Implemented `INCLUDE\REPORTER.H`, `SRC\REPORTER.C`, and `SRC\TEST_RPT.C`; verified 3/3 integration tests passing in DOSBox Staging 0.83.0 (`_TEXT`=19.6 KB, `DGROUP`=29.8 KB).
 
-## Next Actions (Phase 5 — Awaiting Approval for Module 7)
-- [ ] Module 7: Forensic Report Generator (`SRC\REPORTER.C`) — plain-text report export to `REPORTS\`.
-- [ ] Module 8: DOS User Interface (`SRC\MAIN.C`, `SRC\MENU.C`) — 8-option 80x25 text menu.
+## Next Actions (Phase 5 — Awaiting Approval for Module 8)
+- [ ] Module 8: DOS User Interface (`SRC\MAIN.C`, `SRC\MENU.C`) — 8-option 80x25 text menu wiring all 7 verified modules, plus updating `BUILD.BAT` to use a `@BUILD\LINK.RSP` response file for Phase 6 full build.

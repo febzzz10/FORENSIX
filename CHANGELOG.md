@@ -4,6 +4,19 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [0.8.0] - 2026-12-10 — Phase 5, Module 7: Forensic Report Generator
+
+### Added
+- `INCLUDE\REPORTER.H` & `SRC\REPORTER.C` (Member 1): Pointer-based `ReportBundle` (zero duplicated large arrays in `DGROUP`) exporting factual plain-text reports strictly under `REPORTS\*.TXT` with DOS `<dos.h>` timestamp, evidence metadata, signature hits, carving summary, CRC-16/ARC checksums (source + recovered files + non-crypto disclaimer), FAT12/16 analysis, and honest technical limitations.
+- `SRC\TEST_RPT.C`: End-to-end integration test linking 8 real modules and verifying `REPORTS\RPT_CRV.TXT`, `REPORTS\RPT_FAT.TXT`, and error guards.
+
+### Verified
+- Committed Module 6 (`789ee86`).
+- Compiled `SRC\REPORTER.C` and `SRC\TEST_RPT.C` (`tcc -c -ms -w -IINCLUDE`, 0 warnings, 0 errors), linked `BUILD\TEST_RPT.EXE` via `@rpt.rsp` response file (avoiding MS-DOS 127-char command-line truncation), and verified in DOSBox Staging 0.83.0 (`3 passed, 0 failed`, `STATUS: PASS`).
+- Confirmed healthy `SMALL` model segment usage in `BUILD\TEST_RPT.MAP`: `_TEXT` = 19,638 bytes (30.0% of 64 KB), `DGROUP` = 29,766 bytes (45.4% of 64 KB).
+
+---
+
 ## [0.7.0] - 2026-12-10 — Phase 5, Module 6: FAT12/FAT16 Analyzer
 
 ### Added
