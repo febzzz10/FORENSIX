@@ -24,7 +24,7 @@
 | **Phase 2** | Planning & Contract Lock | **Completed** | Isolated Git repo initialized; `plan.md` promoted; 8 docs organized in `DOCS\`; `INTEGRTY.H` & MASM 6.11 (`/c /Cx /Zm`) reconciled; `DOCS\limitations.md`, `CHANGELOG.md`, `README.md`, `status.md`, `TODO.md` synchronized. |
 | **Phase 3** | Project Setup & Shared Headers | **Completed** | DOS 8.3 directories created (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`); `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT` created. |
 | **Phase 4** | C-to-MASM Proof (Hard Gate — Milestone 1) | **Completed (PASS)** | Fresh build & run of `M1TEST\ADD86.ASM` + `M1TEST\TEST.C` in DOSBox Staging 0.83.0 (`sizeof(int) = 2`, `sizeof(long) = 4`, `asm_add(1234, 4321) = 5555`, `STATUS: PASS`). |
-| **Phase 5** | Incremental Module Implementation | **In Progress** | M1–M4 PASS; M5 (`CRC16.ASM`+`CRCMGR.C`) **Completed (PASS)** (6/6, `0xBB3D` & Python ground truth verified). Next: Module 6 (`FAT16.C`). |
+| **Phase 5** | Incremental Module Implementation | **In Progress** | M1–M5 PASS; M6 (`FAT16.C`) **Completed (PASS)** (8/8, FAT12/16 cluster-count & `0xE5` verified). Next: Module 7 (`REPORTER.C`). |
 | **Phase 6** | Full System Integration | **Not Started** | Pending Phase 5. |
 | **Phase 7** | Verification, Negative Testing & Benchmarking | **Not Started** | Pending Phase 6. |
 | **Phase 8** | Final Delivery Packaging | **Not Started** | Pending Phase 7. |
@@ -208,5 +208,27 @@ Build: `ml /c /Cx /Zm /FoBUILD\CRC16.OBJ ASM\CRC16.ASM`, `tcc -c -ms -w -IINCLUD
 [PASS] T6: Recovered file RECOVER\REC_0001.BMP -> 0x400C (matches ground truth)
 
 SUMMARY: 6 passed, 0 failed
+STATUS: PASS
+```
+
+---
+
+## Phase 5, Module 6 (FAT12/FAT16 Analyzer) — Exact DOSBox Output
+
+Build: `tcc -c -ms -w -IINCLUDE -nBUILD SRC\FAT16.C`, `SRC\TEST_FAT.C`, linked `BUILD\TEST_FAT.EXE` with `EVIDENCE.OBJ` (0 warnings, 0 errors).
+
+```text
+=== FORENSIX Module 6 Unit Test: FAT16.C ===
+
+[PASS] T1a: FAT12.IMG BPB geometry exact (195 clusters -> FAT12)
+[PASS] T1b: FAT12 12-bit even/odd chain OK (2->003, 3->004, 4->FFF, 5->000, 6->FFF)
+[PASS] T1c: FAT12 root dir OK (LFN/Vol skipped, 2 active, 2 deleted: 1 FREE, 1 OVERWRITTEN)
+[PASS] T2a: FAT16.IMG classified as FAT16 by cluster count (4100 >= 4085, ignoring label)
+[PASS] T2b: FAT16 entries exact (2->0003, 3->FFFF, 4->0000)
+[PASS] T2c: FAT16 root dir OK (1 active, 1 deleted FREE candidate)
+[PASS] T3a: Non-FAT TESTDATA\BADFS.IMG rejected cleanly (FX_ERR_FORMAT)
+[PASS] T3b: Empty 0-byte TESTDATA\EMPTY.BIN rejected cleanly (FX_ERR_FORMAT)
+
+SUMMARY: 8 passed, 0 failed
 STATUS: PASS
 ```

@@ -4,6 +4,18 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [0.7.0] - 2026-12-10 — Phase 5, Module 6: FAT12/FAT16 Analyzer
+
+### Added
+- `INCLUDE\FAT.H` & `SRC\FAT16.C` (Member 6): Read-only FAT12/FAT16 Boot Sector (BPB) parser using explicit little-endian decoding and Microsoft cluster-count classification (`< 4085` = FAT12, `4085..65524` = FAT16), on-demand 12-bit even/odd & 16-bit FAT entry reader (`fat_read_entry`), and 512-byte on-demand root directory scanner (`fat_scan_root_dir`) skipping LFN/volume labels and flagging `0xE5` deleted-entry candidates with starting-cluster availability (`FREE` vs. `ALLOCATED / LIKELY OVERWRITTEN`).
+- `SRC\TEST_FAT.C` & deterministic fixtures `TESTDATA\FAT12.IMG` (195 clusters), `TESTDATA\FAT16.IMG` (4,100 clusters with deliberately misleading `"FAT12   "` label), and `TESTDATA\BADFS.IMG` (non-FAT).
+
+### Verified
+- Committed Module 5 (`089a606`).
+- Compiled `SRC\FAT16.C` and `SRC\TEST_FAT.C` (`tcc -c -ms -w -IINCLUDE`, 0 warnings, 0 errors), linked `BUILD\TEST_FAT.EXE`, and verified in DOSBox Staging 0.83.0 (`8 passed, 0 failed`, `STATUS: PASS`).
+
+---
+
 ## [0.6.0] - 2026-12-10 — Phase 5, Module 5: Integrity Verification Engine
 
 ### Added
