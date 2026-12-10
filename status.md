@@ -24,7 +24,7 @@
 | **Phase 2** | Planning & Contract Lock | **Completed** | Isolated Git repo initialized; `plan.md` promoted; 8 docs organized in `DOCS\`; `INTEGRTY.H` & MASM 6.11 (`/c /Cx /Zm`) reconciled; `DOCS\limitations.md`, `CHANGELOG.md`, `README.md`, `status.md`, `TODO.md` synchronized. |
 | **Phase 3** | Project Setup & Shared Headers | **Completed** | DOS 8.3 directories created (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`); `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT` created. |
 | **Phase 4** | C-to-MASM Proof (Hard Gate — Milestone 1) | **Completed (PASS)** | Fresh build & run of `M1TEST\ADD86.ASM` + `M1TEST\TEST.C` in DOSBox Staging 0.83.0 (`sizeof(int) = 2`, `sizeof(long) = 4`, `asm_add(1234, 4321) = 5555`, `STATUS: PASS`). |
-| **Phase 5** | Incremental Module Implementation | **In Progress** | M1 (`EVIDENCE.C`) PASS (8/8); M2 (`HEXVIEW.C`) PASS (8/8); M3 (`SCANNER.ASM` + `BITOPS.ASM` + `SIGSCAN.C`) **Completed (PASS)** (5/5, 100% C/MASM parity). Next: Module 4 (`CARVING.C`). |
+| **Phase 5** | Incremental Module Implementation | **In Progress** | M1 (`EVIDENCE.C`) PASS (8/8); M2 (`HEXVIEW.C`) PASS (8/8); M3 (`SCANNER.ASM`+`SIGSCAN.C`) PASS (5/5); M4 (`CARVING.C`) **Completed (PASS)** (8/8, byte-for-byte verified). Next: Module 5 (`CRC16.ASM` / `CRCMGR.C`). |
 | **Phase 6** | Full System Integration | **Not Started** | Pending Phase 5. |
 | **Phase 7** | Verification, Negative Testing & Benchmarking | **Not Started** | Pending Phase 6. |
 | **Phase 8** | Final Delivery Packaging | **Not Started** | Pending Phase 7. |
@@ -151,3 +151,42 @@ Build: `ml /c /Cx /Zm` on `ASM\SCANNER.ASM` & `ASM\BITOPS.ASM`, `tcc -c -ms -w -
 SUMMARY: 5 passed, 0 failed
 STATUS: PASS
 ```
+
+---
+
+## Phase 5, Module 4 (File Carving & Recovery) — Exact DOSBox Output
+
+Build: `tcc -c -ms -w -IINCLUDE -nBUILD SRC\CARVING.C`, `SRC\TEST_CRV.C`, linked `BUILD\TEST_CRV.EXE` with `SIGSCAN.OBJ`, `EVIDENCE.OBJ`, `SCANNER.OBJ` (0 warnings, 0 errors).
+
+```text
+=== FORENSIX Module 4 Unit Test: CARVING.C ===
+
+[PASS] T1: MASM scanner found 5 candidates in TESTDATA\CRVTEST.BIN
+-----------------------------------------------------------------------------
+ FILE CARVING & RECOVERY SUMMARY (Contiguous BMP / JPEG / PDF -> RECOVER\)
+-----------------------------------------------------------------------------
+ Candidates: 5 | Validated: 3 | Recovered: 3 | Rejected: 2
+-----------------------------------------------------------------------------
+ #   Fmt  Offset     Size     Stage      Output / Reason
+ --- ---- ---------- -------- ---------- ------------------------------------
+ 1   BMP  0x00000000 246      RECOVERED  RECOVER\REC_0001.BMP
+ 2   BMP  0x00000200 0        REJECTED   CARVE_INVALID_HDR
+ 3   JPEG 0x00000400 138      RECOVERED  RECOVER\REC_0002.JPG
+ 4   PDF  0x00000F3C 276      RECOVERED  RECOVER\REC_0003.PDF
+ 5   JPEG 0x00001388 0        REJECTED   CARVE_TRUNCATED
+-----------------------------------------------------------------------------
+[PASS] T2: Summary counts exact (5 cand, 3 validated/recovered, 2 rejected)
+[PASS] T3: Valid BMP carved -> RECOVER\REC_0001.BMP (246 bytes)
+[PASS] T4: Corrupted BMP rejected cleanly (CARVE_INVALID_HDR)
+[PASS] T5: Valid JPEG carved -> RECOVER\REC_0002.JPG (138 bytes)
+[PASS] T6: Valid cross-4KB PDF carved -> RECOVER\REC_0003.PDF (276 bytes)
+[PASS] T7: Truncated JPEG rejected cleanly (CARVE_TRUNCATED)
+[PASS] T8: Unsupported PNG candidate returned CARVE_UNSUPPORTED
+
+SUMMARY: 8 passed, 0 failed
+STATUS: PASS
+```
+
+Python Windows verification:
+- `RECOVER\REC_0001.BMP` (246 bytes), `RECOVER\REC_0002.JPG` (138 bytes), `RECOVER\REC_0003.PDF` (276 bytes): all 3 byte-for-byte identical to original embedded payloads; zero false files written for rejected candidates.
+- `TESTDATA\CRVTEST.BIN` SHA-256 unchanged before/after (`e27cdf91a5560bb487a8c5a9d96b65c0421f5b56f3b47802f6e96524be74d60c`).

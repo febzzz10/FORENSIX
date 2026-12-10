@@ -4,6 +4,19 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [0.5.0] - 2026-12-10 — Phase 5, Module 4: File Carving & Recovery Engine
+
+### Added
+- `INCLUDE\CARVING.H` & `SRC\CARVING.C` (Member 4): Contiguous structural validation and 4 KB streaming file recovery into `RECOVER\` (`REC_XXXX.BMP/JPG/PDF`), reusing `asm_find_signature()` (`SCANNER.ASM`) with 16-byte overlap for JPEG `FF D9` and PDF `%%EOF` footer detection. Distinguishes `CARVE_OK`, `CARVE_INVALID_HDR`, `CARVE_TRUNCATED`, `CARVE_UNSUPPORTED`, and `CARVE_IO_ERR`.
+- `SRC\TEST_CRV.C` & `TESTDATA\CRVTEST.BIN` (6,000-byte fixture containing valid BMP, corrupted BMP, valid JPEG, cross-4KB valid PDF, and truncated JPEG).
+
+### Verified
+- Committed Module 3 (`cb93dd9`).
+- Compiled `SRC\CARVING.C` and `SRC\TEST_CRV.C` (`tcc -c -ms -w -IINCLUDE`, 0 warnings, 0 errors), linked `BUILD\TEST_CRV.EXE`, and verified in DOSBox Staging 0.83.0 (`8 passed, 0 failed`, `STATUS: PASS`).
+- Verified via Python 3 on Windows that `REC_0001.BMP` (246 B), `REC_0002.JPG` (138 B), and `REC_0003.PDF` (276 B) are byte-for-byte identical to original embedded payloads, no false files were written for rejected candidates, and `TESTDATA\CRVTEST.BIN` SHA-256 remained unchanged.
+
+---
+
 ## [0.4.0] - 2026-12-10 — Phase 5, Module 3: 8086 MASM Signature Scanner
 
 ### Added
