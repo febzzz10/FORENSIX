@@ -4,6 +4,23 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [1.0.0] - 2026-12-10 — Phase 8: Final `v1.0-release` Delivery Packaging
+
+### Added
+- `DOCS\DEMO_GUIDE.md` (Member 6): 12-step live faculty viva demonstration script using `TESTDATA\DEMO.IMG`, mapped across all 6 team members (Members 1–6).
+
+### Changed
+- Synchronized `plan.md`, `status.md`, `README.md`, `TODO.md`, `DOCS\architecture.md` (with verified `BUILD\FORENSIX.MAP` footprint and `@BUILD\LINK.RSP` MS-DOS 127-char solution), and `DOCS\user-manual.md` (exact 8-option menu and `D:\` DOSBox mount guide).
+- Updated `.gitignore` to exclude `__pycache__/` and `*.pyc`; removed tracked `TOOLS\__pycache__`.
+
+### Verified
+- Committed Phase 7 (`3f0493f`).
+- Passed final clean scratch build gate (`BUILD.BAT clean` + `BUILD.BAT`) in DOSBox Staging 0.83.0 with **0 warnings, 0 errors** (`BUILD\FORENSIX.EXE` = 37,748 B; `_TEXT` = 24,207 B / 36.9%; `DGROUP` = 37,746 B / 57.6%).
+- Re-verified `BUILD\FORENSIX.EXE` end-to-end on `TESTDATA\DEMO.IMG` and confirmed unchanged SHA-256.
+- Tagged final release `v1.0-release`.
+
+---
+
 ## [0.9.5] - 2026-12-10 — Phase 7: Full 20-Case Verification, `DEMO.IMG` & C-vs-MASM Benchmarks
 
 ### Added

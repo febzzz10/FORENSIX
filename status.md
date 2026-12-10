@@ -27,7 +27,7 @@
 | **Phase 5** | Incremental Module Implementation | **Completed (PASS)** | All 8 modules (`EVIDENCE`, `HEXVIEW`, `SCANNER.ASM`+`BITOPS.ASM`+`SIGSCAN`, `CARVING`, `CRC16.ASM`+`CRCMGR`, `FAT16`, `REPORTER`, `MENU`+`MAIN`) implemented and verified (0 warnings, 0 errors). |
 | **Phase 6** | Full System Integration | **Completed (PASS)** | Full scratch `BUILD.BAT` via `@BUILD\LINK.RSP` produced `BUILD\FORENSIX.EXE` (37,748 B). Map: `_TEXT`=24,207 B (36.9%), `DGROUP`=37,746 B (57.6%). Scripted E2E DOSBox smoke test passed across all 8 options + mid-session evidence switch. |
 | **Phase 7** | Verification, Negative Testing & Benchmarking | **Completed (PASS)** | `TOOLS\GEN_DATA.PY` (10 fixtures incl. `DEMO.IMG`); 20/20 test cases passed on `BUILD\FORENSIX.EXE`; 10/10 SHA-256 unchanged; `DEMO.IMG` carvings byte-for-byte identical; `BENCH.EXE` verified (`9.74x` / `6.21x` scan, `2.08x` CRC-16). |
-| **Phase 8** | Final Delivery Packaging | **Not Started** | Awaiting user approval after Phase 7 gate. |
+| **Phase 8** | Final Delivery Packaging | **Completed (PASS)** | All docs & `DOCS\DEMO_GUIDE.md` synchronized; workspace hygiene audited; clean scratch `BUILD.BAT` (0 warnings/errors) & `DEMO.IMG` re-verified; tagged `v1.0-release`. |
 
 ---
 
@@ -277,3 +277,12 @@ STATUS: PASS
   - Scan No-Match (1,500 × 4 KB): C `263` ticks (`415.4 KB/s`) vs MASM `27` ticks (`4,045.9 KB/s`) -> **`9.74x`**
   - Scan Multi-Hit (1,000 × 4 KB): C `180` ticks (`404.6 KB/s`) vs MASM `29` ticks (`2,511.2 KB/s`) -> **`6.21x`**
   - CRC-16/ARC (100 × 4 KB): C `208` ticks (`35.0 KB/s`) vs MASM `100` ticks (`72.8 KB/s`) -> **`2.08x`**
+
+---
+
+## Phase 8 (Final Delivery Packaging & Scratch Build Gate) — Verified
+
+- Synchronized `plan.md`, `status.md`, `README.md`, `CHANGELOG.md`, `TODO.md`, `DOCS\architecture.md`, `DOCS\testing.md`, `DOCS\limitations.md`, `DOCS\user-manual.md`, and created `DOCS\DEMO_GUIDE.md` (12-step 6-member viva script).
+- Audited repository hygiene (removed `TOOLS/__pycache__`, added `__pycache__/` and `*.pyc` to `.gitignore`).
+- Executed final clean scratch build (`BUILD.BAT clean` + `BUILD.BAT`) in DOSBox Staging 0.83.0: **0 warnings, 0 errors**, `BUILD\FORENSIX.EXE` (`37,748` B), `_TEXT` = `24,207` B (36.9%), `DGROUP` = `37,746` B (57.6%).
+- Re-verified `BUILD\FORENSIX.EXE` end-to-end on `TESTDATA\DEMO.IMG` after the final scratch build and tagged `v1.0-release`.

@@ -651,26 +651,21 @@ Select option: _
 
 ## Project Progress Tracker
 
-### Completed
+### Completed (v1.0 Release — Verified in DOSBox Staging 0.83.0)
 - [x] Project architecture, DOS 8.3 naming audit, and `SMALL` memory model lock.
 - [x] Six-member responsibility matrix and 10-week schedule defined.
-- [x] Core documentation baseline (`docs/*.md`) and `plan.md` created.
+- [x] Core documentation baseline (`DOCS/*.md`) and `plan.md` created.
+- [x] **Week 1:** Install and verify DOSBox Staging 0.83.0, Turbo C++ 3.00, and Microsoft MASM 6.11 (`C:\MASM\ML.EXE`, `/c /Cx /Zm`).
+- [x] **Week 2 (Milestone 1 — Hard Gate):** Compile, link, and run `ADD86.ASM` + `TEST.C` in DOSBox (`STATUS: PASS`, `v0.1-milestone1`).
+- [x] Freeze `INCLUDE\FORENSIC.H` and `INCLUDE\ASMAPI.H` in Git.
+- [x] Implement Module 1 (`EVIDENCE.C`) and Module 2 (`HEXVIEW.C`) — 8/8 & 8/8 unit tests passed.
+- [x] Implement Module 3 (`SIGSCAN.C`, `SCANNER.ASM`, `BITOPS.ASM`) — 5/5 passed, 100% C/MASM parity.
+- [x] Implement Module 4 (`CARVING.C` for BMP, JPEG, PDF) — 8/8 passed, byte-for-byte verified.
+- [x] Implement Module 5 (`CRCMGR.C`, `CRC16.ASM`) — 6/6 passed, `"123456789"` == `0xBB3D`.
+- [x] Implement Module 6 (`FAT16.C` for FAT12/FAT16) — 8/8 passed, cluster-count rule & `0xE5` verified.
+- [x] Implement Module 7 (`REPORTER.C`) and Module 8 (`MAIN.C`, `MENU.C`, `BUILD.BAT` + `BUILD\LINK.RSP`) — full `BUILD\FORENSIX.EXE` (`37,748` B, `_TEXT`=24.2 KB, `DGROUP`=37.7 KB, 0 warnings/errors).
+- [x] Execute full 20-case Test Matrix (`20/20 PASS`), `TESTDATA\DEMO.IMG` E2E verification, 10/10 SHA-256 preservation proof, and C vs. 8086 MASM benchmarks (`BUILD\BENCH.EXE`: `9.74x` / `6.21x` scan, `2.08x` CRC-16).
+- [x] Complete 12-step Live Demonstration Guide (`DOCS\DEMO_GUIDE.md`), synchronize all docs, verify clean scratch build, and freeze `v1.0-release`.
 
-### In Progress
-- [x] **Week 1:** Install and verify DOSBox Staging 0.83.0, Turbo C 3.0, and Microsoft MASM 6.11 (`C:\MASM\ML.EXE`, `/c /Cx /Zm`).
-- [ ] **Week 2 (Milestone 1):** Compile, link, and run `ADD86.ASM` + `TEST.C` in DOSBox.
-
-### Blocked
-- [ ] Module 3 (`SCANNER.ASM`) & Module 5 (`CRC16.ASM`) — *Blocked until Milestone 1 verifies `ML /c /Cx /Zm` and `TLINK` compatibility.*
-- [ ] Modules 2, 3, 4, 5, 6 integration — *Blocked until Module 1 (`EVIDENCE.C`) is completed in Week 3.*
-
-### Not Started
-- [ ] Freeze `INCLUDE\FORENSIC.H` and `INCLUDE\ASMAPI.H` in Git.
-- [ ] Implement Module 1 (`EVIDENCE.C`) and Module 2 (`HEXVIEW.C`).
-- [ ] Implement Module 3 (`SIGSCAN.C`, `SCANNER.ASM`, `BITOPS.ASM`).
-- [ ] Implement Module 4 (`CARVING.C` for BMP, JPEG, PDF).
-- [ ] Implement Module 5 (`CRCMGR.C`, `CRC16.ASM`).
-- [ ] Implement Module 6 (`FAT16.C` for FAT12/FAT16).
-- [ ] Implement Module 7 (`REPORTER.C`) and Module 8 (`MAIN.C`, `MENU.C`, `BUILD.BAT`).
-- [ ] Execute full 17-case Test Matrix and C vs. MASM benchmarks.
-- [ ] Rehearse 12-step Final Demonstration and freeze `v1.0`.
+### Blocked / Open Issues
+- None (0 blockers for v1.0).

@@ -17,3 +17,7 @@ RECOVER/*
 !RECOVER/.gitkeep
 REPORTS/*
 !REPORTS/.gitkeep
+
+# Python bytecode
+__pycache__/
+*.pyc
