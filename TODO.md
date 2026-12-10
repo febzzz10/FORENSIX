@@ -15,7 +15,7 @@
 - [x] **Phase 5, Module 6 (FAT12/FAT16 Analyzer):** Implemented `INCLUDE\FAT.H`, `SRC\FAT16.C`, and `SRC\TEST_FAT.C`; verified 8/8 tests passing in DOSBox Staging 0.83.0 across `FAT12.IMG`, `FAT16.IMG` (cluster-count rule), and `BADFS.IMG`.
 - [x] **Phase 5, Module 7 (Forensic Report Generator):** Implemented `INCLUDE\REPORTER.H`, `SRC\REPORTER.C`, and `SRC\TEST_RPT.C`; verified 3/3 integration tests passing in DOSBox Staging 0.83.0 (`_TEXT`=19.6 KB, `DGROUP`=29.8 KB).
 - [x] **Phase 5, Module 8 (DOS UI) & Phase 6 (Full System Integration):** Implemented `INCLUDE\MENU.H`, `SRC\MENU.C`, `SRC\MAIN.C`, and `BUILD\LINK.RSP`; full scratch `BUILD.BAT` produced `BUILD\FORENSIX.EXE` (37,748 B, 0 warnings/errors, `_TEXT`=24.2 KB, `DGROUP`=37.7 KB); E2E scripted smoke test passed in DOSBox Staging 0.83.0.
+- [x] **Phase 7 (Verification, Negative Testing & Benchmarking):** Created `TOOLS\GEN_DATA.PY` (`DEMO.IMG` + 9 fixtures) and `SRC\BENCH.C`; passed 20/20 test cases on `BUILD\FORENSIX.EXE`, verified 10/10 SHA-256 preservation, recorded C-vs-MASM benchmarks (`9.74x`, `6.21x`, `2.08x`) in `DOCS\testing.md`.
 
-## Next Actions (Phase 7 — Awaiting Approval)
-- [ ] Phase 7: Full test matrix, negative testing, evidence preservation verification, and C vs. 8086 MASM benchmarking (`DOCS\testing.md`).
-- [ ] Phase 8: Final delivery packaging and demonstration script.
+## Next Actions (Phase 8 — Awaiting Approval)
+- [ ] Phase 8: Final delivery packaging, repo cleanliness check, `DOCS\user-manual.md` sync, and verified live demonstration script.

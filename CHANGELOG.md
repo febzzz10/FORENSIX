@@ -4,6 +4,23 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [0.9.5] - 2026-12-10 — Phase 7: Full 20-Case Verification, `DEMO.IMG` & C-vs-MASM Benchmarks
+
+### Added
+- `TOOLS\GEN_DATA.PY` (Member 6): Reproducible Python 3 generator creating all 10 deterministic fixtures in `TESTDATA\` including `RAND.BIN` and the unified 128 KB FAT12 master demo image `TESTDATA\DEMO.IMG`.
+- `SRC\BENCH.C`: 16-bit DOS BIOS-tick (`biostime`) benchmark harness comparing Turbo C 3.0 vs. 8086 MASM 6.11 for signature scanning (`SCANNER.ASM`) and CRC-16/ARC (`CRC16.ASM`).
+
+### Fixed
+- Removed `>` redirection characters from `REM` comments in `BUILD.BAT` (preventing DOS `COMMAND.COM` from creating stray `FULL`/`REMOVE` files).
+
+### Verified
+- Committed Phase 6 and tagged `v0.9-integrated` (`4c07f35`).
+- Executed all 20 system and negative test cases on `BUILD\FORENSIX.EXE` in DOSBox Staging 0.83.0 (**20/20 PASS**), verified 10/10 `TESTDATA\*` SHA-256 unchanged, and verified `DEMO.IMG` carved outputs byte-for-byte identical.
+- Executed `BUILD\BENCH.EXE` (`>= 27` BIOS ticks per test, 100% parity): MASM achieved `9.74x` (scan no-match), `6.21x` (scan multi-hit), and `2.08x` (CRC-16/ARC).
+- Populated `DOCS\testing.md` with observed results, benchmark table, and architectural analysis.
+
+---
+
 ## [0.9.0] - 2026-12-10 — Phase 5 Module 8 (DOS UI) & Phase 6 Full Integration
 
 ### Added

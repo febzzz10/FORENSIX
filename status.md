@@ -26,8 +26,8 @@
 | **Phase 4** | C-to-MASM Proof (Hard Gate — Milestone 1) | **Completed (PASS)** | Fresh build & run of `M1TEST\ADD86.ASM` + `M1TEST\TEST.C` in DOSBox Staging 0.83.0 (`sizeof(int) = 2`, `sizeof(long) = 4`, `asm_add(1234, 4321) = 5555`, `STATUS: PASS`). |
 | **Phase 5** | Incremental Module Implementation | **Completed (PASS)** | All 8 modules (`EVIDENCE`, `HEXVIEW`, `SCANNER.ASM`+`BITOPS.ASM`+`SIGSCAN`, `CARVING`, `CRC16.ASM`+`CRCMGR`, `FAT16`, `REPORTER`, `MENU`+`MAIN`) implemented and verified (0 warnings, 0 errors). |
 | **Phase 6** | Full System Integration | **Completed (PASS)** | Full scratch `BUILD.BAT` via `@BUILD\LINK.RSP` produced `BUILD\FORENSIX.EXE` (37,748 B). Map: `_TEXT`=24,207 B (36.9%), `DGROUP`=37,746 B (57.6%). Scripted E2E DOSBox smoke test passed across all 8 options + mid-session evidence switch. |
-| **Phase 7** | Verification, Negative Testing & Benchmarking | **Not Started** | Awaiting user approval after Phase 6 gate. |
-| **Phase 8** | Final Delivery Packaging | **Not Started** | Pending Phase 7. |
+| **Phase 7** | Verification, Negative Testing & Benchmarking | **Completed (PASS)** | `TOOLS\GEN_DATA.PY` (10 fixtures incl. `DEMO.IMG`); 20/20 test cases passed on `BUILD\FORENSIX.EXE`; 10/10 SHA-256 unchanged; `DEMO.IMG` carvings byte-for-byte identical; `BENCH.EXE` verified (`9.74x` / `6.21x` scan, `2.08x` CRC-16). |
+| **Phase 8** | Final Delivery Packaging | **Not Started** | Awaiting user approval after Phase 7 gate. |
 
 ---
 
@@ -265,3 +265,15 @@ STATUS: PASS
   - Full workflow on `TESTDATA\CRVTEST.BIN` (Options 1–7 -> `REPORTS\E2E_CRV.TXT`, 3,519 bytes; CRC-16 `0xA46F`; 5 hits; 3 carved).
   - Mid-session switch to `TESTDATA\FAT12.IMG` reset prior scan/carve/CRC state cleanly (Options 1, 6, 5, 7 -> `REPORTS\E2E_FAT.TXT`, 3,090 bytes; CRC-16 `0xDB2E`; FAT12 195 clusters; scan/carve marked `"Not executed in this session."`), followed by clean Exit (Option 8).
   - Source SHA-256 unchanged for both `TESTDATA\CRVTEST.BIN` and `TESTDATA\FAT12.IMG`.
+
+---
+
+## Phase 7 (20-Case Verification, `DEMO.IMG` & C-vs-MASM Benchmark) — Verified
+
+- **Test Suite:** **20 / 20 PASSED** on `BUILD\FORENSIX.EXE` in DOSBox Staging 0.83.0 (recorded in `DOCS\testing.md`).
+- **Evidence Preservation:** All **10 / 10** `TESTDATA\*` images verified 100% SHA-256 unchanged before and after suite execution.
+- **Unified Demo (`TESTDATA\DEMO.IMG`):** End-to-end Options 1–7 carved `REC_0001.BMP` (246 B), `REC_0002.JPG` (138 B), and `REC_0003.PDF` (276 B) byte-for-byte identical while rejecting root-directory false positive `"BM"` at `0x00000628` (`CARVE_INVALID_HDR`).
+- **C vs. 8086 MASM Benchmark (`BUILD\BENCH.EXE`, >= 27 BIOS ticks/test, 100% parity):**
+  - Scan No-Match (1,500 × 4 KB): C `263` ticks (`415.4 KB/s`) vs MASM `27` ticks (`4,045.9 KB/s`) -> **`9.74x`**
+  - Scan Multi-Hit (1,000 × 4 KB): C `180` ticks (`404.6 KB/s`) vs MASM `29` ticks (`2,511.2 KB/s`) -> **`6.21x`**
+  - CRC-16/ARC (100 × 4 KB): C `208` ticks (`35.0 KB/s`) vs MASM `100` ticks (`72.8 KB/s`) -> **`2.08x`**

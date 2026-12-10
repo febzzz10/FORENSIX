@@ -7,9 +7,9 @@ REM   C Compiler/Linker : Turbo C++ 3.0 (C:\TURBOC3\BIN\TCC.EXE, TLINK.EXE)
 REM   Assembler         : Microsoft MASM 6.11 (E:\ML.EXE, 16-bit OMF)
 REM   Memory Model      : SMALL (-ms / .MODEL SMALL), cdecl
 REM Usage:
-REM   BUILD.BAT         -> Full scratch build of BUILD\FORENSIX.EXE + .MAP
-REM   BUILD.BAT clean   -> Remove compiled .OBJ, .EXE, and .MAP artifacts
-REM   BUILD.BAT m1      -> Build & run Phase 4 Milestone 1 proof (M1TEST)
+REM   BUILD.BAT         -- Full scratch build of BUILD\FORENSIX.EXE + .MAP
+REM   BUILD.BAT clean   -- Remove compiled .OBJ, .EXE, and .MAP artifacts
+REM   BUILD.BAT m1      -- Build and run Phase 4 Milestone 1 proof (M1TEST)
 REM =========================================================================
 
 if "%1"=="m1" goto build_m1
