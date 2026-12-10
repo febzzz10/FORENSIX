@@ -7,6 +7,8 @@
 
 ## Pre-Demo Checklist (Host Windows)
 
+> **Optional Desktop GUI Demo (`v1.1-gui`):** Double-click `LAUNCH_GUI.BAT` to open the dark-themed **FORENSIX Forensic Workbench** in standalone desktop app mode (`http://127.0.0.1:8765`). Expand the bottom **Live 16-Bit DOSBox Engine Console** drawer during the viva to show faculty that every click executes the real 16-bit `BUILD\FORENSIX.EXE` / `BUILD\BENCH.EXE` inside DOSBox Staging 0.83.0.
+
 1. *(Optional)* Regenerate deterministic fixtures and record baseline SHA-256 of `TESTDATA\DEMO.IMG`:
    ```powershell
    python TOOLS\GEN_DATA.PY

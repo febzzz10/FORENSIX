@@ -286,3 +286,11 @@ STATUS: PASS
 - Audited repository hygiene (removed `TOOLS/__pycache__`, added `__pycache__/` and `*.pyc` to `.gitignore`).
 - Executed final clean scratch build (`BUILD.BAT clean` + `BUILD.BAT`) in DOSBox Staging 0.83.0: **0 warnings, 0 errors**, `BUILD\FORENSIX.EXE` (`37,748` B), `_TEXT` = `24,207` B (36.9%), `DGROUP` = `37,746` B (57.6%).
 - Re-verified `BUILD\FORENSIX.EXE` end-to-end on `TESTDATA\DEMO.IMG` after the final scratch build and tagged `v1.0-release`.
+
+---
+
+## `v1.1-gui` — Desktop Forensic Workbench GUI (Verified)
+
+- Added zero-dependency dark-themed Desktop Forensic Workbench (`GUI\DOS_BRIDGE.PY`, `GUI\SERVER.PY`, `GUI\STATIC\INDEX.HTML`, `STYLE.CSS`, `APP.JS`, `LAUNCH_GUI.BAT`) wrapping the real 16-bit `BUILD\FORENSIX.EXE` and `BUILD\BENCH.EXE` inside DOSBox Staging 0.83.0 (zero `v1.0-release` C/ASM files modified).
+- Automated E2E API verification passed all 12 checks (static UI, load `DEMO.IMG`, hex dump, MASM scan `4` hits, carving `3` recovered + `1` `CARVE_INVALID_HDR` + inline `/api/recovered/REC_0001.BMP` HTTP 200, MASM CRC-16 `0x9836`, FAT12 `249` clusters, report `REPORTS\GUI_DEMO.TXT`, `EVTEST` vs `EVMOD` `MISMATCH`, live `BENCH.EXE` `[PARITY OK]` `9.74x`/`6.21x`/`2.08x`, and unchanged `DEMO.IMG` SHA-256).
+- Verified `BUILD.BAT clean` + `BUILD.BAT` non-regression (0 warnings, 0 errors, `FORENSIX.EXE` = 37,748 B).

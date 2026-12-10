@@ -41,13 +41,20 @@ Assembles all 3 MASM 6.11 kernels (`ASM\SCANNER.ASM`, `ASM\CRC16.ASM`, `ASM\BITO
 
 - **Verified Footprint (`BUILD\FORENSIX.MAP`):** `_TEXT` = `24,207` B (36.9% of 64 KB), `DGROUP` = `37,746` B (57.6% of 64 KB).
 
-### 3. Run FORENSIX Inside DOSBox (`D:\`)
+### 3. Run FORENSIX (Desktop Forensic Workbench GUI — `v1.1-gui`)
+Double-click `LAUNCH_GUI.BAT` (or run from PowerShell/CMD):
+```bat
+LAUNCH_GUI.BAT
+```
+Starts the zero-dependency Python 3 stdlib server (`GUI\SERVER.PY`) on `http://127.0.0.1:8765` and launches Edge/Chrome in standalone desktop `--app` mode. Every forensic action executes the real compiled 16-bit `BUILD\FORENSIX.EXE` / `BUILD\BENCH.EXE` inside **DOSBox Staging 0.83.0**, with live DOSBox console output and host SHA-256 preservation verification.
+
+### 4. Run FORENSIX Directly Inside DOSBox (`D:\`)
 ```bat
 BUILD\FORENSIX.EXE
 ```
 Try loading `TESTDATA\DEMO.IMG` via Option 1 to exercise all 8 menu options end-to-end.
 
-### 4. Run C vs. 8086 MASM Benchmark Inside DOSBox (`D:\`)
+### 5. Run C vs. 8086 MASM Benchmark Inside DOSBox (`D:\`)
 ```bat
 tcc -c -ms -w -IINCLUDE -nBUILD SRC\BENCH.C
 tcc -ms -eBUILD\BENCH.EXE BUILD\BENCH.OBJ BUILD\SIGSCAN.OBJ BUILD\CRCMGR.OBJ BUILD\EVIDENCE.OBJ BUILD\SCANNER.OBJ BUILD\CRC16.OBJ
@@ -68,6 +75,7 @@ BUILD\BENCH.EXE
 - `BUILD\` — Response file (`LINK.RSP`), `.OBJ`, `FORENSIX.MAP`, and `FORENSIX.EXE`
 - `M1TEST\` — Phase 4 Hard Gate C-to-MASM proof (`TEST.C`, `ADD86.ASM`)
 - `TOOLS\` — External Python 3 test-fixture generator (`GEN_DATA.PY`)
+- `GUI\` — Zero-dependency Forensic Workbench desktop GUI (`SERVER.PY`, `DOS_BRIDGE.PY`, `STATIC\INDEX.HTML`, `STYLE.CSS`, `APP.JS`) + root `LAUNCH_GUI.BAT`
 - `DOCS\` — Full engineering, testing, limitations, user manual, and live demonstration docs
 
 ---

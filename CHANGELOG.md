@@ -4,6 +4,21 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [1.1.0-gui] - 2026-12-10 — Desktop Forensic Workbench GUI (`v1.1-gui`)
+
+### Added
+- `GUI\DOS_BRIDGE.PY`: Zero-dependency Python 3 stdlib orchestrator executing real 16-bit `BUILD\FORENSIX.EXE` and `BUILD\BENCH.EXE` inside DOSBox Staging 0.83.0 using isolated temporary directories, strict DOS 8.3 path validation, stdout parsers, and external host SHA-256 preservation verification.
+- `GUI\SERVER.PY`: Local `127.0.0.1` HTTP API and static workbench server with inline preview/download routes for `RECOVER\` and `REPORTS\`.
+- `GUI\STATIC\INDEX.HTML`, `STYLE.CSS`, `APP.JS`: Dark-themed Digital Forensics Workbench (7 module views, Top Status Bar with SHA-256 Seal, Run Full Pipeline button, inline BMP/JPEG/PDF previewer, interactive C-vs-MASM horizontal bar charts, and collapsible Live 16-Bit DOSBox Engine Console drawer).
+- `LAUNCH_GUI.BAT`: One-click Windows launcher opening Edge/Chrome in standalone desktop `--app` mode.
+
+### Verified
+- Zero `v1.0-release` C/ASM/test files modified; `BUILD.BAT clean` + `BUILD.BAT` passed with 0 warnings, 0 errors.
+- Automated 12-check E2E API + DOSBox Staging 0.83.0 test suite passed (including live `BENCH.EXE` `9.74x`/`6.21x`/`2.08x` and unchanged `DEMO.IMG` SHA-256).
+- Tagged `v1.1-gui`.
+
+---
+
 ## [1.0.0] - 2026-12-10 — Phase 8: Final `v1.0-release` Delivery Packaging
 
 ### Added

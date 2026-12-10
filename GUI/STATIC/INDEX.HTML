@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORENSIX v1.0 — 16-Bit Digital Forensics Workbench</title>
+  <link rel="stylesheet" href="/static/STYLE.CSS" />
+</head>
+<body>
+  <!-- TOP STATUS BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+      <div>
+        <div class="brand-title">FORENSIX <span class="ver">v1.0</span></div>
+        <div class="brand-sub">Turbo C++ 3.00 + 8086 MASM 6.11 | SMALL Model</div>
+      </div>
+    </div>
+
+    <div class="status-pills">
+      <div class="pill" id="activeEvidencePill">
+        <span class="dot dot-muted" id="evDot"></span>
+        <span id="activeEvidenceText">No Evidence Loaded</span>
+      </div>
+      <div class="pill pill-ro" title="Source evidence opened strictly in read-only binary mode">
+        READ-ONLY ("rb")
+      </div>
+      <div class="pill pill-seal" id="integritySealPill" title="Host SHA-256 verification before and after DOSBox execution">
+        <span id="integritySealText">SHA-256 Seal: Idle</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-primary" id="btnRunPipeline" disabled>
+        Run Full Pipeline
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKBENCH SHELL -->
+  <div class="workbench">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="nav-label">FORENSIC MODULES</div>
+      <button class="nav-item active" data-view="evidence">
+        <span class="nav-num">01</span> Evidence &amp; Case
+      </button>
+      <button class="nav-item" data-view="hex">
+        <span class="nav-num">02</span> Hex &amp; ASCII Inspector
+      </button>
+      <button class="nav-item" data-view="scan">
+        <span class="nav-num">03</span> 8086 MASM Scanner
+      </button>
+      <button class="nav-item" data-view="carve">
+        <span class="nav-num">04</span> File Carving &amp; Preview
+      </button>
+      <button class="nav-item" data-view="crc">
+        <span class="nav-num">05</span> Integrity (CRC-16/ARC)
+      </button>
+      <button class="nav-item" data-view="fat">
+        <span class="nav-num">06</span> FAT12 / FAT16 Inspector
+      </button>
+      <button class="nav-item" data-view="report">
+        <span class="nav-num">07</span> Reports &amp; Benchmarks
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="sys-row"><span>Engine</span><span class="mono" id="sysExe">...</span></div>
+        <div class="sys-row"><span>Benchmark</span><span class="mono" id="sysBench">...</span></div>
+        <div class="sys-row"><span>Emulator</span><span class="mono" id="sysDosbox">...</span></div>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="content">
+      <div class="busy-bar hidden" id="busyBar">
+        <span class="spinner"></span>
+        <span id="busyText">Executing 16-bit BUILD\FORENSIX.EXE inside DOSBox Staging 0.83.0...</span>
+      </div>
+
+      <!-- VIEW 1: EVIDENCE & CASE OVERVIEW -->
+      <section class="view active" id="view-evidence">
+        <div class="view-header">
+          <div>
+            <h1>Evidence &amp; Case Overview</h1>
+            <p class="subtitle">Select a DOS 8.3 evidence image from <code>TESTDATA\</code> to inspect strictly in read-only mode via <code>EVIDENCE.C</code>.</p>
+          </div>
+          <button class="btn btn-secondary" id="btnRefreshImages">Refresh Images</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Available Evidence Images (<code>TESTDATA\</code>)</div>
+            <div class="image-list" id="imageList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Active Evidence Metadata (16-Bit Read-Only Gateway)</div>
+            <div id="metadataPanel" class="empty-state">
+              Select an image on the left and click <strong>Load Image</strong> to execute <code>FORENSIX.EXE</code> Option 1.
+            </div>
+            <div class="seal-box hidden" id="sealBox">
+              <div class="seal-title">Host SHA-256 Evidence Preservation Proof</div>
+              <div class="mono-sm">Before: <span id="shaBefore">-</span></div>
+              <div class="mono-sm">After : <span id="shaAfter">-</span></div>
+              <div class="seal-status" id="shaStatus">-</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: HEX & ASCII INSPECTOR -->
+      <section class="view" id="view-hex">
+        <div class="view-header">
+          <div>
+            <h1>Hexadecimal &amp; ASCII Inspector</h1>
+            <p class="subtitle">16-byte aligned rows streamed from <code>HEXVIEW.C</code> (Option 2) with 4 KB sliding-window byte search.</p>
+          </div>
+        </div>
+
+        <div class="card toolbar-card">
+          <div class="toolbar">
+            <label>Offset (Hex/Dec)
+              <input type="text" id="hexOffset" value="0x00000000" class="input mono" />
+            </label>
+            <label>Bytes
+              <select id="hexCount" class="input">
+                <option value="128">128</option>
+                <option value="256" selected>256</option>
+                <option value="512">512</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" id="btnHexDump">Dump Range</button>
+            <button class="btn btn-secondary" id="btnHexPrev">&larr; Prev Page</button>
+            <button class="btn btn-secondary" id="btnHexNext">Next Page &rarr;</button>
+          </div>
+          <div class="toolbar toolbar-sep">
+            <label class="grow">Hex Byte Search (e.g. <code>FF D8 FF</code> or <code>42 4D</code>)
+              <input type="text" id="hexSearchPat" placeholder="FF D8 FF" class="input mono" />
+            </label>
+            <button class="btn btn-secondary" id="btnHexSearch">Search Evidence</button>
+            <span class="search-msg" id="hexSearchMsg"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hex-table-wrap" id="hexOutput">
+            <div class="empty-state">Load an evidence image and click <strong>Dump Range</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: 8086 MASM SIGNATURE SCANNER -->
+      <section class="view" id="view-scan">
+        <div class="view-header">
+          <div>
+            <h1>8086 MASM Signature Scanner</h1>
+            <p class="subtitle">Executes <code>ASM\SCANNER.ASM</code> (<code>REPNE SCASB</code> + <code>REPE CMPSB</code>) across 4,096-byte overlapping chunks.</p>
+          </div>
+          <button class="btn btn-primary" id="btnRunScan">Run MASM Scan</button>
+        </div>
+
+        <div class="banner banner-amber">
+          <strong>Forensic Classification:</strong> All hits listed below are <em>Signature Detected (Unvalidated)</em> only. Run File Carving (Module 04) to structurally validate headers and footers.
+        </div>
+
+        <div class="card">
+          <div class="card-title" id="scanHeader">Detected Signatures</div>
+          <div id="scanOutput" class="empty-state">Click <strong>Run MASM Scan</strong> to scan the active evidence image.</div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: FILE CARVING & MEDIA PREVIEW -->
+      <section class="view" id="view-carve">
+        <div class="view-header">
+          <div>
+            <h1>File Carving &amp; Media Preview</h1>
+            <p class="subtitle">Contiguous BMP, JPEG, and PDF structural validation via <code>CARVING.C</code> (Option 4) into isolated <code>RECOVER\</code>.</p>
+          </div>
+          <button class="btn btn-primary" id="btnRunCarve">Run Contiguous Carving</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-val" id="kpiCand">-</div><div class="kpi-lbl">Candidates</div></div>
+          <div class="kpi"><div class="kpi-val text-cyan" id="kpiVal">-</div><div class="kpi-lbl">Validated</div></div>
+          <div class="kpi"><div class="kpi-val text-emerald" id="kpiRec">-</div><div class="kpi-lbl">Recovered</div></div>
+          <div class="kpi"><div class="kpi-val text-rose" id="kpiRej">-</div><div class="kpi-lbl">Rejected</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Carving Validation Table</div>
+          <div id="carveTable" class="empty-state">Click <strong>Run Contiguous Carving</strong> to validate and extract files.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Live Recovered File Previewer (<code>RECOVER\</code>)</div>
+          <div id="previewGrid" class="preview-grid">
+            <div class="empty-state">Recovered BMP, JPEG, and PDF files will preview here after carving.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: INTEGRITY ENGINE (CRC-16/ARC) -->
+      <section class="view" id="view-crc">
+        <div class="view-header">
+          <div>
+            <h1>Integrity Verification Engine (CRC-16/ARC)</h1>
+            <p class="subtitle">Pure 8086 MASM <code>ASM\CRC16.ASM</code> — Poly <code>0x8005</code> (Reflected <code>0xA001</code>), Init <code>0x0000</code>, Check <code>"123456789" == 0xBB3D</code>.</p>
+          </div>
+          <button class="btn btn-primary" id="btnRunCrc">Compute Active CRC-16</button>
+        </div>
+
+        <div class="banner banner-amber">
+          <strong>Non-Cryptographic Notice:</strong> CRC-16/ARC detects accidental corruption and unintended modification ONLY. It is NOT a cryptographic hash or tamper-proof seal. Host SHA-256 is displayed separately for external preservation verification.
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Active Evidence CRC-16/ARC (8086 MASM)</div>
+            <div id="crcResultPanel" class="empty-state">Click <strong>Compute Active CRC-16</strong> to run <code>CRC16.ASM</code>.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Compare Two Evidence Images (<code>FORENSIX.EXE</code> Option 5 &rarr; 3)</div>
+            <div class="compare-form">
+              <label>File A <select id="cmpFileA" class="input"></select></label>
+              <label>File B <select id="cmpFileB" class="input"></select></label>
+              <button class="btn btn-primary" id="btnRunCompare">Compare via 8086 MASM</button>
+            </div>
+            <div id="compareResultPanel" class="empty-state">Select two images (e.g. <code>EVTEST.BIN</code> vs <code>EVMOD.BIN</code>) to verify corruption detection.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: FAT12 / FAT16 INSPECTOR -->
+      <section class="view" id="view-fat">
+        <div class="view-header">
+          <div>
+            <h1>FAT12 / FAT16 Filesystem Inspector</h1>
+            <p class="subtitle">Boot Sector BPB decoding, Microsoft cluster-count classification, and <code>0xE5</code> deleted-entry inspection via <code>FAT16.C</code>.</p>
+          </div>
+          <button class="btn btn-primary" id="btnRunFat">Analyze FAT12 / FAT16</button>
+        </div>
+
+        <div id="fatNotice" class="banner banner-amber hidden">
+          <strong>Forensic Recoverability Notice:</strong> A <code>0xE5</code> deleted directory entry is a candidate only—intact recoverability is NOT guaranteed due to overwritten clusters or fragmentation.
+        </div>
+
+        <div class="card">
+          <div class="card-title">Boot Sector &amp; BPB Geometry</div>
+          <div id="fatBpbPanel" class="empty-state">Click <strong>Analyze FAT12 / FAT16</strong> to inspect Sector 0 and root directory.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Root Directory Entries (Active &amp; Deleted <code>0xE5</code> Candidates)</div>
+          <div id="fatEntriesPanel" class="empty-state">No FAT directory entries parsed yet.</div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: REPORTS & C-VS-MASM BENCHMARKS -->
+      <section class="view" id="view-report">
+        <div class="view-header">
+          <div>
+            <h1>Forensic Reports &amp; C-vs-MASM Benchmarks</h1>
+            <p class="subtitle">Generate factual reports to <code>REPORTS\*.TXT</code> or execute live BIOS-tick benchmarks via <code>BUILD\BENCH.EXE</code>.</p>
+          </div>
+          <div class="tab-switch">
+            <button class="tab-btn active" data-subtab="rep">Forensic Report</button>
+            <button class="tab-btn" data-subtab="bench">C vs. 8086 MASM Benchmark</button>
+          </div>
+        </div>
+
+        <div id="subtab-rep" class="subtab active">
+          <div class="card toolbar-card">
+            <div class="toolbar">
+              <label>DOS 8.3 Report Filename (under <code>REPORTS\</code>)
+                <input type="text" id="reportFilename" value="GUI_DEMO.TXT" class="input mono" />
+              </label>
+              <button class="btn btn-primary" id="btnGenReport">Run Pipeline &amp; Generate Report</button>
+              <a class="btn btn-secondary hidden" id="btnDownloadReport" href="#" download>Download .TXT</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Generated Forensic Report Preview</div>
+            <pre class="report-pre" id="reportPre">Click "Run Pipeline &amp; Generate Report" to execute FORENSIX.EXE Option 7.</pre>
+          </div>
+        </div>
+
+        <div id="subtab-bench" class="subtab">
+          <div class="card toolbar-card">
+            <div class="toolbar">
+              <div>
+                <strong>Live 16-Bit Benchmark (<code>BUILD\BENCH.EXE</code>)</strong>
+                <div class="muted-sm">Runs inside DOSBox Staging 0.83.0 (~35–50 seconds, BIOS 18.2065 Hz ticks, 100% parity verified).</div>
+              </div>
+              <button class="btn btn-primary" id="btnRunBench">Run Live BENCH.EXE</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Speedup Comparison Chart (Turbo C 3.0 vs. 8086 MASM 6.11)</div>
+            <div id="benchChart" class="empty-state">Click <strong>Run Live BENCH.EXE</strong> to measure real 8086 MASM vs. Turbo C 3.0 speedups.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Raw BIOS-Tick Benchmark Metrics</div>
+            <div id="benchTable" class="empty-state">No benchmark run in this session yet.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- COLLAPSIBLE BOTTOM DRAWER: LIVE 16-BIT DOSBOX ENGINE CONSOLE -->
+  <div class="console-drawer collapsed" id="consoleDrawer">
+    <div class="console-bar" id="consoleToggle">
+      <div class="console-title">
+        <span class="dot dot-cyan"></span>
+        Live 16-Bit DOSBox Engine Console
+        <span class="mono-sm" id="consoleMeta">Ready</span>
+      </div>
+      <span class="mono-sm" id="consoleChevron">▲ Expand</span>
+    </div>
+    <pre class="console-body" id="consoleBody">Waiting for first 16-bit DOSBox Staging 0.83.0 invocation...</pre>
+  </div>
+
+  <script src="/static/APP.JS"></script>
+</body>
+</html>
