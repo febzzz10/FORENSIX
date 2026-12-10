@@ -14,6 +14,8 @@
 - [x] **Phase 5, Module 5 (Integrity Verification):** Implemented `ASM\CRC16.ASM`, `INCLUDE\INTEGRTY.H`, `SRC\CRCMGR.C`, and `SRC\TEST_CRC.C`; verified 6/6 tests passing in DOSBox Staging 0.83.0 (`0xBB3D`, 100% C/MASM parity, 1-bit flip detection).
 - [x] **Phase 5, Module 6 (FAT12/FAT16 Analyzer):** Implemented `INCLUDE\FAT.H`, `SRC\FAT16.C`, and `SRC\TEST_FAT.C`; verified 8/8 tests passing in DOSBox Staging 0.83.0 across `FAT12.IMG`, `FAT16.IMG` (cluster-count rule), and `BADFS.IMG`.
 - [x] **Phase 5, Module 7 (Forensic Report Generator):** Implemented `INCLUDE\REPORTER.H`, `SRC\REPORTER.C`, and `SRC\TEST_RPT.C`; verified 3/3 integration tests passing in DOSBox Staging 0.83.0 (`_TEXT`=19.6 KB, `DGROUP`=29.8 KB).
+- [x] **Phase 5, Module 8 (DOS UI) & Phase 6 (Full System Integration):** Implemented `INCLUDE\MENU.H`, `SRC\MENU.C`, `SRC\MAIN.C`, and `BUILD\LINK.RSP`; full scratch `BUILD.BAT` produced `BUILD\FORENSIX.EXE` (37,748 B, 0 warnings/errors, `_TEXT`=24.2 KB, `DGROUP`=37.7 KB); E2E scripted smoke test passed in DOSBox Staging 0.83.0.
 
-## Next Actions (Phase 5 — Awaiting Approval for Module 8)
-- [ ] Module 8: DOS User Interface (`SRC\MAIN.C`, `SRC\MENU.C`) — 8-option 80x25 text menu wiring all 7 verified modules, plus updating `BUILD.BAT` to use a `@BUILD\LINK.RSP` response file for Phase 6 full build.
+## Next Actions (Phase 7 — Awaiting Approval)
+- [ ] Phase 7: Full test matrix, negative testing, evidence preservation verification, and C vs. 8086 MASM benchmarking (`DOCS\testing.md`).
+- [ ] Phase 8: Final delivery packaging and demonstration script.

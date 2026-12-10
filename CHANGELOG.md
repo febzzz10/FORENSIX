@@ -4,6 +4,20 @@ All notable verified changes to **FORENSIX** are recorded here chronologically.
 
 ---
 
+## [0.9.0] - 2026-12-10 — Phase 5 Module 8 (DOS UI) & Phase 6 Full Integration
+
+### Added
+- `INCLUDE\MENU.H`, `SRC\MENU.C`, `SRC\MAIN.C` (Member 1): 8-option 80x25 text-mode DOS interface with static `ForensixSession` in `DGROUP`, safe `fgets()` line-buffered input, unloaded-evidence guards, automatic session result reset on evidence open/close, and zero stubs.
+- `BUILD\LINK.RSP` & updated `BUILD.BAT`: Full scratch build assembling all 3 MASM 6.11 kernels (`ml /c /Cx /Zm`), compiling all 9 Turbo C 3.0 modules (`tcc -c -ms -w -IINCLUDE -nBUILD`), and linking `BUILD\FORENSIX.EXE` + `BUILD\FORENSIX.MAP` via `@BUILD\LINK.RSP`.
+
+### Verified
+- Committed Module 7 (`d9ba133`).
+- Full scratch `BUILD.BAT` succeeded with **0 warnings, 0 errors**, producing `BUILD\FORENSIX.EXE` (37,748 bytes).
+- Verified `BUILD\FORENSIX.MAP`: `_TEXT` = 24,207 bytes (36.9% of 64 KB), `DGROUP` = 37,746 bytes (57.6% of 64 KB).
+- Executed full scripted E2E smoke test of `BUILD\FORENSIX.EXE` in DOSBox Staging 0.83.0 across all 8 menu options, mid-session evidence switch (`CRVTEST.BIN` -> `FAT12.IMG`), report generation (`REPORTS\E2E_CRV.TXT`, `REPORTS\E2E_FAT.TXT`), and verified source SHA-256 hashes unchanged.
+
+---
+
 ## [0.8.0] - 2026-12-10 — Phase 5, Module 7: Forensic Report Generator
 
 ### Added

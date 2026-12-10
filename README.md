@@ -26,10 +26,10 @@ d:
 
 ## Build Commands (16-Bit OMF, `SMALL` Model)
 
-- **Assemble (MASM 6.11):** `ml /c /Cx /Zm <file>.asm`
-- **Compile (Turbo C 3.0):** `tcc -c -ms -IINCLUDE <file>.c`
-- **Link (Turbo C 3.0 / TLINK):** `tcc -ms -eBUILD\FORENSIX.EXE <objs...>`
-- **Automated Build Script:** Run `BUILD.BAT` from `D:\` inside DOSBox (supports `BUILD.BAT m1` for Milestone 1 proof and `BUILD.BAT` for full build once Phase 5 modules are implemented).
+- **Assemble (MASM 6.11):** `ml /c /Cx /Zm /FoBUILD\<file>.OBJ ASM\<file>.ASM`
+- **Compile (Turbo C 3.0):** `tcc -c -ms -w -IINCLUDE -nBUILD SRC\<file>.C`
+- **Link (Turbo C 3.0 / TLINK via Response File):** `tcc @BUILD\LINK.RSP` (avoids MS-DOS 127-char command-line limit; emits `BUILD\FORENSIX.EXE` and `BUILD\FORENSIX.MAP`)
+- **Automated Build & Run:** From `D:\` inside DOSBox, run `BUILD.BAT` (or `BUILD.BAT clean` / `BUILD.BAT m1`), then execute `BUILD\FORENSIX.EXE`.
 
 ---
 

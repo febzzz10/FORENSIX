@@ -24,9 +24,9 @@
 | **Phase 2** | Planning & Contract Lock | **Completed** | Isolated Git repo initialized; `plan.md` promoted; 8 docs organized in `DOCS\`; `INTEGRTY.H` & MASM 6.11 (`/c /Cx /Zm`) reconciled; `DOCS\limitations.md`, `CHANGELOG.md`, `README.md`, `status.md`, `TODO.md` synchronized. |
 | **Phase 3** | Project Setup & Shared Headers | **Completed** | DOS 8.3 directories created (`SRC\`, `ASM\`, `INCLUDE\`, `TESTDATA\`, `RECOVER\`, `REPORTS\`, `BUILD\`, `DOCS\`); `INCLUDE\FORENSIC.H`, `INCLUDE\ASMAPI.H`, and `BUILD.BAT` created. |
 | **Phase 4** | C-to-MASM Proof (Hard Gate — Milestone 1) | **Completed (PASS)** | Fresh build & run of `M1TEST\ADD86.ASM` + `M1TEST\TEST.C` in DOSBox Staging 0.83.0 (`sizeof(int) = 2`, `sizeof(long) = 4`, `asm_add(1234, 4321) = 5555`, `STATUS: PASS`). |
-| **Phase 5** | Incremental Module Implementation | **In Progress** | M1–M6 PASS; M7 (`REPORTER.C`) **Completed (PASS)** (3/3, 8 real modules linked via `@.RSP`, `_TEXT`=19.6 KB, `DGROUP`=29.8 KB). Next: Module 8 (`MAIN.C` + `MENU.C`). |
-| **Phase 6** | Full System Integration | **Not Started** | Pending Phase 5. |
-| **Phase 7** | Verification, Negative Testing & Benchmarking | **Not Started** | Pending Phase 6. |
+| **Phase 5** | Incremental Module Implementation | **Completed (PASS)** | All 8 modules (`EVIDENCE`, `HEXVIEW`, `SCANNER.ASM`+`BITOPS.ASM`+`SIGSCAN`, `CARVING`, `CRC16.ASM`+`CRCMGR`, `FAT16`, `REPORTER`, `MENU`+`MAIN`) implemented and verified (0 warnings, 0 errors). |
+| **Phase 6** | Full System Integration | **Completed (PASS)** | Full scratch `BUILD.BAT` via `@BUILD\LINK.RSP` produced `BUILD\FORENSIX.EXE` (37,748 B). Map: `_TEXT`=24,207 B (36.9%), `DGROUP`=37,746 B (57.6%). Scripted E2E DOSBox smoke test passed across all 8 options + mid-session evidence switch. |
+| **Phase 7** | Verification, Negative Testing & Benchmarking | **Not Started** | Awaiting user approval after Phase 6 gate. |
 | **Phase 8** | Final Delivery Packaging | **Not Started** | Pending Phase 7. |
 
 ---
@@ -251,3 +251,17 @@ Build: `tcc -c -ms -w -IINCLUDE -nBUILD SRC\REPORTER.C`, `SRC\TEST_RPT.C`, linke
 SUMMARY: 3 passed, 0 failed
 STATUS: PASS
 ```
+
+---
+
+## Phase 5 Module 8 & Phase 6 (Full `BUILD\FORENSIX.EXE` Integration) — Verified
+
+- **Full Scratch Build (`BUILD.BAT clean` + `BUILD.BAT`):** All 3 MASM 6.11 `.ASM` kernels (`SCANNER.ASM`, `CRC16.ASM`, `BITOPS.ASM`) and all 9 Turbo C 3.0 `.C` modules (`MAIN.C`, `MENU.C`, `EVIDENCE.C`, `HEXVIEW.C`, `SIGSCAN.C`, `CARVING.C`, `CRCMGR.C`, `FAT16.C`, `REPORTER.C`) compiled/assembled with **0 warnings, 0 errors** and linked via `@BUILD\LINK.RSP` into `BUILD\FORENSIX.EXE` (`37,748` bytes).
+- **Linker Map (`BUILD\FORENSIX.MAP`):**
+  - `_TEXT` (`CODE`): `05E8FH` (**24,207 bytes** / 36.9% of 64 KB `SMALL` limit)
+  - `DGROUP` (`_DATA` + `_BSS` + `_STACK`): `032D6H + 0601CH + 00080H = 09372H` (**37,746 bytes** / 57.6% of 64 KB `DGROUP` limit)
+- **End-to-End Scripted DOSBox Smoke Test (`FORENSIX.EXE < e2e.in`):**
+  - Invalid choice (`99`) & unloaded-evidence guard (Option 3) handled cleanly.
+  - Full workflow on `TESTDATA\CRVTEST.BIN` (Options 1–7 -> `REPORTS\E2E_CRV.TXT`, 3,519 bytes; CRC-16 `0xA46F`; 5 hits; 3 carved).
+  - Mid-session switch to `TESTDATA\FAT12.IMG` reset prior scan/carve/CRC state cleanly (Options 1, 6, 5, 7 -> `REPORTS\E2E_FAT.TXT`, 3,090 bytes; CRC-16 `0xDB2E`; FAT12 195 clusters; scan/carve marked `"Not executed in this session."`), followed by clean Exit (Option 8).
+  - Source SHA-256 unchanged for both `TESTDATA\CRVTEST.BIN` and `TESTDATA\FAT12.IMG`.

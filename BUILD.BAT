@@ -7,9 +7,9 @@ REM   C Compiler/Linker : Turbo C++ 3.0 (C:\TURBOC3\BIN\TCC.EXE, TLINK.EXE)
 REM   Assembler         : Microsoft MASM 6.11 (E:\ML.EXE, 16-bit OMF)
 REM   Memory Model      : SMALL (-ms / .MODEL SMALL), cdecl
 REM Usage:
+REM   BUILD.BAT         -> Full scratch build of BUILD\FORENSIX.EXE + .MAP
+REM   BUILD.BAT clean   -> Remove compiled .OBJ, .EXE, and .MAP artifacts
 REM   BUILD.BAT m1      -> Build & run Phase 4 Milestone 1 proof (M1TEST)
-REM   BUILD.BAT clean   -> Remove compiled objects, maps, and executables
-REM   BUILD.BAT         -> Full FORENSIX.EXE build (Phase 6)
 REM =========================================================================
 
 if "%1"=="m1" goto build_m1
@@ -27,28 +27,28 @@ if errorlevel 1 goto err_asm
 ml /c /Cx /Zm /FoBUILD\BITOPS.OBJ ASM\BITOPS.ASM
 if errorlevel 1 goto err_asm
 
-echo [2/3] Compiling Turbo C 3.0 modules...
-tcc -c -ms -IINCLUDE -nBUILD SRC\MAIN.C
+echo [2/3] Compiling Turbo C 3.0 modules (-ms -w)...
+tcc -c -ms -w -IINCLUDE -nBUILD SRC\MAIN.C
 if errorlevel 1 goto err_cc
-tcc -c -ms -IINCLUDE -nBUILD SRC\MENU.C
+tcc -c -ms -w -IINCLUDE -nBUILD SRC\MENU.C
 if errorlevel 1 goto err_cc
-tcc -c -ms -IINCLUDE -nBUILD SRC\EVIDENCE.C
+tcc -c -ms -w -IINCLUDE -nBUILD SRC\EVIDENCE.C
 if errorlevel 1 goto err_cc
-tcc -c -ms -IINCLUDE -nBUILD SRC\HEXVIEW.C
+tcc -c -ms -w -IINCLUDE -nBUILD SRC\HEXVIEW.C
 if errorlevel 1 goto err_cc
-tcc -c -ms -IINCLUDE -nBUILD SRC\SIGSCAN.C
+tcc -c -ms -w -IINCLUDE -nBUILD SRC\SIGSCAN.C
 if errorlevel 1 goto err_cc
-tcc -c -ms -IINCLUDE -nBUILD SRC\CARVING.C
+tcc -c -ms -w -IINCLUDE -nBUILD SRC\CARVING.C
 if errorlevel 1 goto err_cc
-tcc -c -ms -IINCLUDE -nBUILD SRC\CRCMGR.C
+tcc -c -ms -w -IINCLUDE -nBUILD SRC\CRCMGR.C
 if errorlevel 1 goto err_cc
-tcc -c -ms -IINCLUDE -nBUILD SRC\FAT16.C
+tcc -c -ms -w -IINCLUDE -nBUILD SRC\FAT16.C
 if errorlevel 1 goto err_cc
-tcc -c -ms -IINCLUDE -nBUILD SRC\REPORTER.C
+tcc -c -ms -w -IINCLUDE -nBUILD SRC\REPORTER.C
 if errorlevel 1 goto err_cc
 
-echo [3/3] Linking BUILD\FORENSIX.EXE (16-bit OMF)...
-tcc -ms -M -eBUILD\FORENSIX.EXE BUILD\MAIN.OBJ BUILD\MENU.OBJ BUILD\EVIDENCE.OBJ BUILD\HEXVIEW.OBJ BUILD\SIGSCAN.OBJ BUILD\CARVING.OBJ BUILD\CRCMGR.OBJ BUILD\FAT16.OBJ BUILD\REPORTER.OBJ BUILD\SCANNER.OBJ BUILD\CRC16.OBJ BUILD\BITOPS.OBJ
+echo [3/3] Linking BUILD\FORENSIX.EXE via @BUILD\LINK.RSP (16-bit OMF)...
+tcc @BUILD\LINK.RSP
 if errorlevel 1 goto err_link
 
 echo [FORENSIX] BUILD SUCCEEDED: BUILD\FORENSIX.EXE
@@ -69,11 +69,11 @@ cd ..
 goto done
 
 :do_clean
-del BUILD\*.OBJ
-del BUILD\*.EXE
-del BUILD\*.MAP
-del M1TEST\*.OBJ
-del M1TEST\*.EXE
+if exist BUILD\*.OBJ del BUILD\*.OBJ
+if exist BUILD\*.EXE del BUILD\*.EXE
+if exist BUILD\*.MAP del BUILD\*.MAP
+if exist M1TEST\*.OBJ del M1TEST\*.OBJ
+if exist M1TEST\*.EXE del M1TEST\*.EXE
 echo [FORENSIX] Clean complete.
 goto done
 
