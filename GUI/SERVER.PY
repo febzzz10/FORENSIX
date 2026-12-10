@@ -98,13 +98,16 @@ class ForensixHandler(BaseHTTPRequestHandler):
             if route == "/api/status":
                 self._send_json({
                     "ok": True,
-                    "version": "1.0 (GUI v1.1-gui)",
+                    "version": "1.0 (Workbench v1.2)",
                     "engine": "Turbo C++ 3.00 (-ms) + 8086 MASM 6.11 | SMALL Model",
                     "emulator": "DOSBox Staging 0.83.0",
+                    "port": self.server.server_port,
                     "forensix_exe": (bridge.BUILD_DIR / "FORENSIX.EXE").is_file(),
                     "bench_exe": (bridge.BUILD_DIR / "BENCH.EXE").is_file(),
                     "dosbox_ready": bridge.DOSBOX_EXE.is_file(),
                     "images": bridge.list_testdata_images(),
+                    "reports": bridge.list_reports(),
+                    "recovered": bridge.list_recovered(),
                 })
                 return
 

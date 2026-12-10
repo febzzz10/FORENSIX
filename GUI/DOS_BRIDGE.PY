@@ -62,6 +62,50 @@ def resolve_testdata(name: str) -> Tuple[str, Path]:
     return f"TESTDATA\\{clean}", full
 
 
+def resolve_any_evidence(spec: str) -> Tuple[str, Path]:
+    """Resolve a DOS 8.3 file strictly inside TESTDATA\ or RECOVER\."""
+    raw = spec.strip().upper().replace("/", "\\")
+    if raw.startswith("RECOVER\\"):
+        clean = validate_dos83_name(raw.split("\\", 1)[1])
+        full = (RECOVER_DIR / clean).resolve()
+        if full.parent != RECOVER_DIR.resolve() or not full.is_file():
+            raise FileNotFoundError(f"Recovered file not found in RECOVER\\: {clean}")
+        return f"RECOVER\\{clean}", full
+    if raw.startswith("TESTDATA\\"):
+        raw = raw.split("\\", 1)[1]
+    return resolve_testdata(raw)
+
+
+def list_reports() -> List[Dict[str, Any]]:
+    items: List[Dict[str, Any]] = []
+    if not REPORTS_DIR.is_dir():
+        return items
+    for p in sorted(REPORTS_DIR.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True):
+        if p.is_file() and p.name.upper().endswith(".TXT") and DOS83_RE.match(p.name):
+            items.append({
+                "name": p.name.upper(),
+                "dos_path": f"REPORTS\\{p.name.upper()}",
+                "size": p.stat().st_size,
+                "download_url": f"/api/reports/{p.name.upper()}",
+            })
+    return items
+
+
+def list_recovered() -> List[Dict[str, Any]]:
+    items: List[Dict[str, Any]] = []
+    if not RECOVER_DIR.is_dir():
+        return items
+    for p in sorted(RECOVER_DIR.iterdir(), key=lambda x: x.name.upper()):
+        if p.is_file() and p.name != ".gitkeep" and DOS83_RE.match(p.name):
+            items.append({
+                "name": p.name.upper(),
+                "dos_path": f"RECOVER\\{p.name.upper()}",
+                "size": p.stat().st_size,
+                "preview_url": f"/api/recovered/{p.name.upper()}",
+            })
+    return items
+
+
 def list_testdata_images() -> List[Dict[str, Any]]:
     items: List[Dict[str, Any]] = []
     if not TESTDATA_DIR.is_dir():
@@ -567,15 +611,15 @@ def op_compute_crc16(image_name: str) -> Dict[str, Any]:
 
 
 def op_compare_crc16(image_a: str, image_b: str) -> Dict[str, Any]:
-    dos_a, full_a = resolve_testdata(image_a)
-    dos_b, full_b = resolve_testdata(image_b)
+    dos_a, full_a = resolve_any_evidence(image_a)
+    dos_b, full_b = resolve_any_evidence(image_b)
     res = _run_forensix(
         ["1", "1", dos_a, "5", "3", dos_b, "8"],
         evidence_paths=[full_a, full_b],
     )
     return {
-        "image_a": full_a.name.upper(),
-        "image_b": full_b.name.upper(),
+        "image_a": dos_a,
+        "image_b": dos_b,
         "compare": parse_crc_compare(res["raw_stdout"]),
         "integrity": res["integrity"],
         "all_preserved": res["all_preserved"],
