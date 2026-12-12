@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="p09AccentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="p09-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B111B"/>
+  <rect id="p09-top-bar" data-pptx-role="decoration" x="0" y="0" width="1280" height="3" fill="url(#p09AccentBar)"/>
+
+  <g id="p09-header" data-pptx-bounds="48 30 1184 88">
+    <text x="48" y="52" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">[09/11]  ENGINEERING CHALLENGES</text>
+    <text x="48" y="98" font-size="40" font-weight="bold" fill="#E6EDF3">Challenges Faced &amp; Verified Solutions</text>
+    <line x1="48" y1="114" x2="1232" y2="114" stroke="#1E2D42" stroke-width="1"/>
+  </g>
+
+  <g id="p09-row-1" data-pptx-bounds="48 136 1184 118">
+    <rect x="48" y="136" width="552" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="48" y="136" width="4" height="118" rx="2" fill="#F59E0B"/>
+    <text x="72" y="168" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#F59E0B">CHALLENGE 01 · MS-DOS 127-CHAR CLI LIMIT</text>
+    <text x="72" y="198" font-size="18" fill="#CBD5E1">Single-line linking of 12 .OBJ files truncated silently<tspan x="72" dy="24">under real-mode MS-DOS command-line limits.</tspan></text>
+
+    <text x="626" y="204" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#00D4FF" text-anchor="middle">→</text>
+
+    <rect x="652" y="136" width="580" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="652" y="136" width="4" height="118" rx="2" fill="#14B8A6"/>
+    <text x="676" y="168" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#14B8A6">SOLUTION · RESPONSE FILE (@BUILD\LINK.RSP)</text>
+    <text x="676" y="198" font-size="18" fill="#E6EDF3">Routed Turbo Link 5.0 through <tspan font-family="Consolas, monospace" fill="#00D4FF">tcc @BUILD\LINK.RSP</tspan>,<tspan x="676" dy="24">producing FORENSIX.EXE + .MAP with 0 warnings.</tspan></text>
+  </g>
+
+  <g id="p09-row-2" data-pptx-bounds="48 272 1184 118">
+    <rect x="48" y="272" width="552" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="48" y="272" width="4" height="118" rx="2" fill="#F59E0B"/>
+    <text x="72" y="304" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#F59E0B">CHALLENGE 02 · 64 KB SEGMENT &amp; 16-BIT INT</text>
+    <text x="72" y="334" font-size="18" fill="#CBD5E1">16-bit int caps at 65,535 bytes; loading multi-MB disk<tspan x="72" dy="24">images or placing buffers on stack overflows DGROUP.</tspan></text>
+
+    <text x="626" y="340" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#00D4FF" text-anchor="middle">→</text>
+
+    <rect x="652" y="272" width="580" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="652" y="272" width="4" height="118" rx="2" fill="#14B8A6"/>
+    <text x="676" y="304" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#14B8A6">SOLUTION · STATIC 4 KB CHUNKS + 32-BIT DWORD</text>
+    <text x="676" y="334" font-size="18" fill="#E6EDF3">Placed 4 KB chunk buffers statically in DGROUP and<tspan x="676" dy="24">used 32-bit unsigned long offsets via fseek/ftell.</tspan></text>
+  </g>
+
+  <g id="p09-row-3" data-pptx-bounds="48 408 1184 118">
+    <rect x="48" y="408" width="552" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="48" y="408" width="4" height="118" rx="2" fill="#F59E0B"/>
+    <text x="72" y="440" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#F59E0B">CHALLENGE 03 · SPLIT SIGNATURES &amp; FALSE HITS</text>
+    <text x="72" y="470" font-size="18" fill="#CBD5E1">Magic bytes straddle 4 KB chunk edges, and ASCII text<tspan x="72" dy="24">like "BM" in FAT directory entries triggers fake hits.</tspan></text>
+
+    <text x="626" y="476" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#00D4FF" text-anchor="middle">→</text>
+
+    <rect x="652" y="408" width="580" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="652" y="408" width="4" height="118" rx="2" fill="#14B8A6"/>
+    <text x="676" y="440" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#14B8A6">SOLUTION · 16 B OVERLAP + STRUCTURAL CHECKS</text>
+    <text x="676" y="470" font-size="18" fill="#E6EDF3">16-byte sliding overlap catches seam hits (0x0FFC);<tspan x="676" dy="24">header/footer checks reject invalid candidates cleanly.</tspan></text>
+  </g>
+
+  <g id="p09-row-4" data-pptx-bounds="48 544 1184 118">
+    <rect x="48" y="544" width="552" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="48" y="544" width="4" height="118" rx="2" fill="#F59E0B"/>
+    <text x="72" y="576" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#F59E0B">CHALLENGE 04 · MISLEADING FAT VOLUME LABELS</text>
+    <text x="72" y="606" font-size="18" fill="#CBD5E1">Boot-sector ASCII strings (e.g. "FAT12   ") can be<tspan x="72" dy="24">inaccurate on formatted FAT16 forensic disk images.</tspan></text>
+
+    <text x="626" y="612" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#00D4FF" text-anchor="middle">→</text>
+
+    <rect x="652" y="544" width="580" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="652" y="544" width="4" height="118" rx="2" fill="#14B8A6"/>
+    <text x="676" y="576" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#14B8A6">SOLUTION · MICROSOFT CLUSTER-COUNT RULE</text>
+    <text x="676" y="606" font-size="18" fill="#E6EDF3">FAT16.C ignores label strings and classifies strictly by<tspan x="676" dy="24">data cluster count (&lt;4,085 FAT12 · ≥4,085 FAT16).</tspan></text>
+  </g>
+
+  <g id="p09-footer" data-pptx-role="footer" data-pptx-bounds="48 682 1184 22" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">
+    <text x="48" y="698">FORENSIX v1.0  ·  16-Bit DOS Forensic Engine</text>
+    <text x="1232" y="698" text-anchor="end">09 / 11</text>
+  </g>
+</svg>

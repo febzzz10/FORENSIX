@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="p02AccentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <rect id="p02-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B111B" />
+  <rect id="p02-top-bar" data-pptx-role="decoration" x="0" y="0" width="1280" height="3" fill="url(#p02AccentBar)" />
+
+  <g id="p02-header" data-pptx-bounds="48 30 1184 88">
+    <text x="48" y="52" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">[02/11]  MOTIVATION &amp; CONTEXT</text>
+    <text x="48" y="98" font-size="40" font-weight="bold" fill="#E6EDF3">Problem Statement &amp; Motivation</text>
+    <line x1="48" y1="114" x2="1232" y2="114" stroke="#1E2D42" stroke-width="1" />
+  </g>
+
+  <g id="p02-context-panel" data-pptx-bounds="48 140 376 520">
+    <rect x="48" y="140" width="376" height="520" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <rect x="48" y="140" width="376" height="4" rx="2" fill="#00D4FF" />
+    <use data-icon="tabler-outline/alert-triangle" x="76" y="172" width="40" height="40" fill="#F59E0B" />
+    <text x="76" y="250" font-size="26" font-weight="bold" fill="#E6EDF3">Why Low-Level<tspan x="76" dy="34">Forensics Matters</tspan></text>
+    <text x="76" y="330" font-size="22" fill="#CBD5E1">Analysts often face raw<tspan x="76" dy="32">disk images where file</tspan><tspan x="76" dy="32">tables are missing or</tspan><tspan x="76" dy="32">deleted. Recovering real</tspan><tspan x="76" dy="32">evidence demands byte-</tspan><tspan x="76" dy="32">level inspection.</tspan></text>
+    <rect x="76" y="544" width="320" height="88" rx="6" fill="#0B111B" stroke="#00D4FF" stroke-width="1" />
+    <text x="94" y="576" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">ENGINEERING GOAL</text>
+    <text x="94" y="606" font-size="18" fill="#E6EDF3">Expose every byte, register,<tspan x="94" dy="22">and 64 KB limit cleanly.</tspan></text>
+  </g>
+
+  <g id="p02-card-1" data-pptx-bounds="452 140 376 248">
+    <rect x="452" y="140" width="376" height="248" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <use data-icon="tabler-outline/shield-lock" x="476" y="164" width="36" height="36" fill="#00D4FF" />
+    <text x="798" y="188" font-family="Consolas, monospace" font-size="16" fill="#94A3B8" text-anchor="end">01</text>
+    <text x="476" y="236" font-size="24" font-weight="bold" fill="#E6EDF3">Black-Box Abstraction</text>
+    <text x="476" y="274" font-size="20" fill="#94A3B8">Modern suites (Autopsy, FTK,<tspan x="476" dy="28">Scalpel) hide memory layout,</tspan><tspan x="476" dy="28">pattern scanning, and bitwise</tspan><tspan x="476" dy="28">integrity behind high-level UIs.</tspan></text>
+  </g>
+
+  <g id="p02-card-2" data-pptx-bounds="856 140 376 248">
+    <rect x="856" y="140" width="376" height="248" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <use data-icon="tabler-outline/code" x="880" y="164" width="36" height="36" fill="#F59E0B" />
+    <text x="1202" y="188" font-family="Consolas, monospace" font-size="16" fill="#94A3B8" text-anchor="end">02</text>
+    <text x="880" y="236" font-size="24" font-weight="bold" fill="#E6EDF3">Hybrid C / ASM Gap</text>
+    <text x="880" y="274" font-size="20" fill="#94A3B8">Few academic projects build<tspan x="880" dy="28">production cdecl integration</tspan><tspan x="880" dy="28">between ANSI C89 and pure</tspan><tspan x="880" dy="28">.8086 OMF assembly kernels.</tspan></text>
+  </g>
+
+  <g id="p02-card-3" data-pptx-bounds="452 412 376 248">
+    <rect x="452" y="412" width="376" height="248" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <use data-icon="tabler-outline/cpu" x="476" y="436" width="36" height="36" fill="#14B8A6" />
+    <text x="798" y="460" font-family="Consolas, monospace" font-size="16" fill="#94A3B8" text-anchor="end">03</text>
+    <text x="476" y="508" font-size="24" font-weight="bold" fill="#E6EDF3">16-Bit Memory Limits</text>
+    <text x="476" y="546" font-size="20" fill="#94A3B8">Real-mode DOS caps data at<tspan x="476" dy="28">64 KB. Multi-MB images need</tspan><tspan x="476" dy="28">chunked I/O, 32-bit offsets,</tspan><tspan x="476" dy="28">and overlap windows.</tspan></text>
+  </g>
+
+  <g id="p02-card-4" data-pptx-bounds="856 412 376 248">
+    <rect x="856" y="412" width="376" height="248" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <use data-icon="tabler-outline/lock" x="880" y="436" width="36" height="36" fill="#00D4FF" />
+    <text x="1202" y="460" font-family="Consolas, monospace" font-size="16" fill="#94A3B8" text-anchor="end">04</text>
+    <text x="880" y="508" font-size="24" font-weight="bold" fill="#E6EDF3">Preservation &amp; Validity</text>
+    <text x="880" y="546" font-size="20" fill="#94A3B8">Naive carvers mutate source<tspan x="880" dy="28">media or treat raw magic-byte</tspan><tspan x="880" dy="28">hits as valid files without</tspan><tspan x="880" dy="28">structural header checks.</tspan></text>
+  </g>
+
+  <g id="p02-footer" data-pptx-role="footer" data-pptx-bounds="48 682 1184 22" fill="#94A3B8" font-family="Consolas, monospace" font-size="14">
+    <text x="48" y="698">FORENSIX v1.0  ·  16-Bit DOS Forensic Engine</text>
+    <text x="1232" y="698" text-anchor="end">02 / 11</text>
+  </g>
+</svg>

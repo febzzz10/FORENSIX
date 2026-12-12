@@ -21,3 +21,12 @@ REPORTS/*
 # Python bytecode
 __pycache__/
 *.pyc
+
+# PPT Master intermediate & transient artifacts
+projects/*/.import-sources.lock
+projects/*/analysis/
+projects/*/backup/
+projects/*/confirm_ui/
+projects/*/sources/
+projects/*/svg_final/
+projects/*/validation/

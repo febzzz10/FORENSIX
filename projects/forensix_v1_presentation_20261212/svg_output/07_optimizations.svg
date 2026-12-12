@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="p07AccentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="p07-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B111B"/>
+  <rect id="p07-top-bar" data-pptx-role="decoration" x="0" y="0" width="1280" height="3" fill="url(#p07AccentBar)"/>
+
+  <g id="p07-header" data-pptx-bounds="48 30 1184 88">
+    <text x="48" y="52" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">[07/11]  LOW-LEVEL OPTIMIZATIONS</text>
+    <text x="48" y="98" font-size="40" font-weight="bold" fill="#E6EDF3">16-Bit Constraints &amp; 8086 MASM Speedups</text>
+    <line x1="48" y1="114" x2="1232" y2="114" stroke="#1E2D42" stroke-width="1"/>
+  </g>
+
+  <g id="p07-memory-panel" data-pptx-bounds="48 138 560 250">
+    <rect x="48" y="138" width="560" height="250" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="48" y="138" width="560" height="3" fill="#00D4FF"/>
+    <text x="72" y="174" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">FORENSIX.MAP · 64 KB SEGMENT BUDGET</text>
+
+    <text x="72" y="212" font-family="Consolas, monospace" font-size="16" fill="#E6EDF3">_TEXT (CODE)   24,207 B / 65,536 B</text>
+    <text x="584" y="212" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF" text-anchor="end">36.9%</text>
+    <rect x="72" y="224" width="512" height="16" rx="4" fill="#0B111B"/>
+    <rect x="72" y="224" width="189" height="16" rx="4" fill="#00D4FF"/>
+
+    <text x="72" y="278" font-family="Consolas, monospace" font-size="16" fill="#E6EDF3">DGROUP (DATA+BSS+STACK)   37,746 B</text>
+    <text x="584" y="278" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#14B8A6" text-anchor="end">57.6%</text>
+    <rect x="72" y="290" width="512" height="16" rx="4" fill="#0B111B"/>
+    <rect x="72" y="290" width="295" height="16" rx="4" fill="#14B8A6"/>
+
+    <text x="72" y="344" font-size="18" fill="#94A3B8">Static 4 KB buffers in DGROUP prevent 4 KB DOS stack<tspan x="72" dy="24">overflow and leave &gt;27 KB free segment headroom.</tspan></text>
+  </g>
+
+  <g id="p07-asm-techniques" data-pptx-bounds="48 412 560 250">
+    <rect x="48" y="412" width="560" height="250" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="48" y="412" width="560" height="3" fill="#F59E0B"/>
+    <use data-icon="tabler-outline/bolt" x="72" y="434" width="32" height="32" fill="#F59E0B"/>
+    <text x="116" y="458" font-size="22" font-weight="bold" fill="#E6EDF3">Pure .8086 Register Optimizations</text>
+
+    <text x="72" y="500" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">SCANNER.ASM (REPNE SCASB + REPE CMPSB)</text>
+    <text x="72" y="526" font-size="18" fill="#CBD5E1">Hardware string scan replaces Turbo C indexed loops<tspan x="72" dy="24">(4,046 KB/s vs. 415 KB/s in C; 0 stack traffic).</tspan></text>
+
+    <text x="72" y="586" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#F59E0B">CRC16.ASM (REGISTER BIT LOOP · 0xA001)</text>
+    <text x="72" y="612" font-size="18" fill="#CBD5E1">Keeps CRC (AX), poly (DX), ptr (SI), and counters (CX/BL)<tspan x="72" dy="24">in registers using SHR AX, 1 → JNC Carry Flag branch.</tspan></text>
+  </g>
+
+  <g id="masm-speedup-chart" data-pptx-replace-with="chart" data-pptx-bounds="636 138 596 524" data-pptx-fallback-sha256="20d19afedcbd3ef04f8e73357363bb609f872a22c2a34343fa0897309547941c">
+    <metadata type="application/json">
+      {
+        "x": 636,
+        "y": 138,
+        "width": 596,
+        "height": 524,
+        "name": "masm-speedup-chart",
+        "type": "bar",
+        "grouping": "clustered",
+        "title": "8086 MASM Speedup Over Turbo C++ 3.00 (×)",
+        "categories": ["Scan No-Match", "Scan Multi-Hit", "CRC-16/ARC"],
+        "series": [
+          {
+            "name": "Speedup Factor (×)",
+            "values": [9.74, 6.21, 2.08]
+          }
+        ],
+        "data_labels": {
+          "show_value": true,
+          "number_format": "0.00\"×\""
+        },
+        "show_legend": false,
+        "axes": {
+          "value": {
+            "minimum": 0,
+            "maximum": 12,
+            "major_unit": 4,
+            "number_format": "0\"×\""
+          }
+        },
+        "style": {
+          "colors": ["#00D4FF"],
+          "axis_color": "#94A3B8",
+          "grid_color": "#1E2D42"
+        },
+        "note": "BENCH.EXE · 4,096 B Buffers · 100% Parity Verified",
+        "caption": "DOSBox Staging 0.83.0 · 18.2 Hz BIOS ticks · 100% C/MASM parity"
+      }
+    </metadata>
+    <rect x="636" y="138" width="596" height="524" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <text x="664" y="182" font-size="22" font-weight="bold" fill="#E6EDF3">8086 MASM Speedup Over Turbo C++ 3.00 (×)</text>
+    <text x="664" y="208" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">BENCH.EXE · 4,096 B Buffers · 100% Parity Verified</text>
+
+    <line id="p07-grid-1" x1="820" y1="236" x2="820" y2="540" stroke="#1E2D42" stroke-width="1"/>
+    <line id="p07-grid-2" x1="940" y1="236" x2="940" y2="540" stroke="#1E2D42" stroke-width="1" stroke-dasharray="4,4"/>
+    <line id="p07-grid-3" x1="1060" y1="236" x2="1060" y2="540" stroke="#1E2D42" stroke-width="1" stroke-dasharray="4,4"/>
+    <line id="p07-grid-4" x1="1180" y1="236" x2="1180" y2="540" stroke="#1E2D42" stroke-width="1" stroke-dasharray="4,4"/>
+    <line id="p07-axis-x" x1="820" y1="540" x2="1190" y2="540" stroke="#94A3B8" stroke-width="1"/>
+
+    <text x="806" y="290" font-size="18" font-weight="bold" fill="#E6EDF3" text-anchor="end">Scan No-Match</text>
+    <text x="806" y="312" font-family="Consolas, monospace" font-size="14" fill="#94A3B8" text-anchor="end">4,046 KB/s</text>
+    <rect x="820" y="266" width="292" height="44" rx="4" fill="#00D4FF"/>
+    <text x="1124" y="296" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#00D4FF">9.74×</text>
+
+    <text x="806" y="392" font-size="18" font-weight="bold" fill="#E6EDF3" text-anchor="end">Scan Multi-Hit</text>
+    <text x="806" y="414" font-family="Consolas, monospace" font-size="14" fill="#94A3B8" text-anchor="end">2,511 KB/s</text>
+    <rect x="820" y="368" width="186" height="44" rx="4" fill="#14B8A6"/>
+    <text x="1018" y="398" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#14B8A6">6.21×</text>
+
+    <text x="806" y="494" font-size="18" font-weight="bold" fill="#E6EDF3" text-anchor="end">CRC-16/ARC</text>
+    <text x="806" y="516" font-family="Consolas, monospace" font-size="14" fill="#94A3B8" text-anchor="end">72.8 KB/s</text>
+    <rect x="820" y="470" width="62" height="44" rx="4" fill="#F59E0B"/>
+    <text x="894" y="500" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#F59E0B">2.08×</text>
+
+    <text x="820" y="564" font-family="Consolas, monospace" font-size="14" fill="#94A3B8" text-anchor="middle">0×</text>
+    <text x="940" y="564" font-family="Consolas, monospace" font-size="14" fill="#94A3B8" text-anchor="middle">4×</text>
+    <text x="1060" y="564" font-family="Consolas, monospace" font-size="14" fill="#94A3B8" text-anchor="middle">8×</text>
+    <text x="1180" y="564" font-family="Consolas, monospace" font-size="14" fill="#94A3B8" text-anchor="middle">12×</text>
+
+    <text x="664" y="616" font-size="14" fill="#94A3B8">DOSBox Staging 0.83.0 · 18.2 Hz BIOS ticks · 100% C/MASM parity</text>
+  </g>
+
+  <g id="p07-footer" data-pptx-role="footer" data-pptx-bounds="48 682 1184 22" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">
+    <text x="48" y="698">FORENSIX v1.0  ·  16-Bit DOS Forensic Engine</text>
+    <text x="1232" y="698" text-anchor="end">07 / 11</text>
+  </g>
+</svg>

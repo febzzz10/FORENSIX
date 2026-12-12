@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="p03AccentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <rect id="p03-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B111B" />
+  <rect id="p03-top-bar" data-pptx-role="decoration" x="0" y="0" width="1280" height="3" fill="url(#p03AccentBar)" />
+
+  <g id="p03-header" data-pptx-bounds="48 30 1184 88">
+    <text x="48" y="52" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">[03/11]  PROJECT OVERVIEW</text>
+    <text x="48" y="98" font-size="40" font-weight="bold" fill="#E6EDF3">FORENSIX.EXE — Core Capabilities</text>
+    <line x1="48" y1="114" x2="1232" y2="114" stroke="#1E2D42" stroke-width="1" />
+  </g>
+
+  <g id="p03-kpi-strip" data-pptx-bounds="48 134 1184 114">
+    <rect x="48" y="134" width="278" height="114" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <rect x="48" y="134" width="278" height="3" fill="#00D4FF" />
+    <text x="72" y="192" font-size="40" font-weight="bold" fill="#00D4FF">37.7 KB</text>
+    <text x="72" y="226" font-family="Consolas, monospace" font-size="16" fill="#94A3B8">FORENSIX.EXE (0 Warnings)</text>
+
+    <rect x="350" y="134" width="278" height="114" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <rect x="350" y="134" width="278" height="3" fill="#14B8A6" />
+    <text x="374" y="192" font-size="40" font-weight="bold" fill="#14B8A6">20 / 20</text>
+    <text x="374" y="226" font-family="Consolas, monospace" font-size="16" fill="#94A3B8">DOSBox Test Cases Passed</text>
+
+    <rect x="652" y="134" width="278" height="114" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <rect x="652" y="134" width="278" height="3" fill="#00D4FF" />
+    <text x="676" y="192" font-size="40" font-weight="bold" fill="#E6EDF3">100%</text>
+    <text x="676" y="226" font-family="Consolas, monospace" font-size="16" fill="#94A3B8">SHA-256 Evidence Preserved</text>
+
+    <rect x="954" y="134" width="278" height="114" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <rect x="954" y="134" width="278" height="3" fill="#F59E0B" />
+    <text x="978" y="192" font-size="40" font-weight="bold" fill="#F59E0B">9.74×</text>
+    <text x="978" y="226" font-family="Consolas, monospace" font-size="16" fill="#94A3B8">Peak 8086 MASM Speedup</text>
+  </g>
+
+  <g id="p03-cap-1" data-pptx-bounds="48 272 578 184">
+    <rect x="48" y="272" width="578" height="184" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <use data-icon="tabler-outline/binary" x="72" y="298" width="36" height="36" fill="#00D4FF" />
+    <text x="124" y="324" font-size="24" font-weight="bold" fill="#E6EDF3">Read-Only Evidence &amp; Hex View</text>
+    <text x="124" y="350" font-family="Consolas, monospace" font-size="14" fill="#00D4FF">EVIDENCE.C  ·  HEXVIEW.C</text>
+    <text x="72" y="388" font-size="20" fill="#CBD5E1">Single "rb" gateway enforces write-protection with<tspan x="72" dy="28">32-bit offsets, 4 KB chunks, and 77-col hex paging.</tspan></text>
+  </g>
+
+  <g id="p03-cap-2" data-pptx-bounds="654 272 578 184">
+    <rect x="654" y="272" width="578" height="184" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <use data-icon="tabler-outline/file-search" x="678" y="298" width="36" height="36" fill="#F59E0B" />
+    <text x="730" y="324" font-size="24" font-weight="bold" fill="#E6EDF3">8086 MASM Signature Scanner</text>
+    <text x="730" y="350" font-family="Consolas, monospace" font-size="14" fill="#F59E0B">SCANNER.ASM  ·  BITOPS.ASM  ·  SIGSCAN.C</text>
+    <text x="678" y="388" font-size="20" fill="#CBD5E1">Hardware REPNE SCASB detects BMP, JPEG, PDF,<tspan x="678" dy="28">PNG, and ZIP headers across 4 KB chunk seams.</tspan></text>
+  </g>
+
+  <g id="p03-cap-3" data-pptx-bounds="48 480 578 184">
+    <rect x="48" y="480" width="578" height="184" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <use data-icon="tabler-outline/check" x="72" y="506" width="36" height="36" fill="#14B8A6" />
+    <text x="124" y="532" font-size="24" font-weight="bold" fill="#E6EDF3">Validated Contiguous Carving</text>
+    <text x="124" y="558" font-family="Consolas, monospace" font-size="14" fill="#14B8A6">CARVING.C  →  RECOVER\REC_NNNN.*</text>
+    <text x="72" y="596" font-size="20" fill="#CBD5E1">Structurally validates BMP headers, JPEG FF D9,<tspan x="72" dy="28">and PDF %%EOF before writing isolated payloads.</tspan></text>
+  </g>
+
+  <g id="p03-cap-4" data-pptx-bounds="654 480 578 184">
+    <rect x="654" y="480" width="578" height="184" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <use data-icon="tabler-outline/database" x="678" y="506" width="36" height="36" fill="#00D4FF" />
+    <text x="730" y="532" font-size="24" font-weight="bold" fill="#E6EDF3">Integrity &amp; FAT12/16 Forensics</text>
+    <text x="730" y="558" font-family="Consolas, monospace" font-size="14" fill="#00D4FF">CRC16.ASM  ·  FAT16.C  ·  REPORTER.C</text>
+    <text x="678" y="596" font-size="20" fill="#CBD5E1">Register-level CRC-16/ARC (0xA001), BPB parsing,<tspan x="678" dy="28">deleted 0xE5 triage, and timestamped .TXT reports.</tspan></text>
+  </g>
+
+  <g id="p03-footer" data-pptx-role="footer" data-pptx-bounds="48 682 1184 22" fill="#94A3B8" font-family="Consolas, monospace" font-size="14">
+    <text x="48" y="698">FORENSIX v1.0  ·  16-Bit DOS Forensic Engine</text>
+    <text x="1232" y="698" text-anchor="end">03 / 11</text>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, sans-serif" data-pptx-page-role="ending">
+  <defs>
+    <linearGradient id="p11AccentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="p11-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B111B"/>
+  <rect id="p11-top-bar" data-pptx-role="decoration" x="0" y="0" width="1280" height="4" fill="url(#p11AccentBar)"/>
+
+  <g id="p11-header" data-pptx-bounds="48 30 1184 88">
+    <text x="48" y="52" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">[11/11]  TEAM &amp; CONCLUSION</text>
+    <text x="48" y="98" font-size="40" font-weight="bold" fill="#E6EDF3">Team Contributions &amp; Conclusion</text>
+    <line x1="48" y1="114" x2="1232" y2="114" stroke="#1E2D42" stroke-width="1"/>
+  </g>
+
+  <g id="p11-m1" data-pptx-bounds="48 136 378 174">
+    <rect x="48" y="136" width="378" height="174" rx="6" fill="#131C2B" stroke="#00D4FF" stroke-width="1"/>
+    <text x="70" y="170" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#00D4FF">MEMBER 1 · PROJECT LEAD</text>
+    <text x="70" y="204" font-size="24" font-weight="bold" fill="#E6EDF3">Febin Baiju</text>
+    <text x="70" y="236" font-size="17" fill="#CBD5E1">MAIN.C, MENU.C, REPORTER.C,<tspan x="70" dy="24">BUILD.BAT, @LINK.RSP &amp; system</tspan><tspan x="70" dy="24">integration (0 warnings).</tspan></text>
+  </g>
+
+  <g id="p11-m2" data-pptx-bounds="451 136 378 174">
+    <rect x="451" y="136" width="378" height="174" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <text x="473" y="170" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#00D4FF">MEMBER 2 · EVIDENCE &amp; HEX</text>
+    <text x="473" y="204" font-size="24" font-weight="bold" fill="#E6EDF3">Gadha Anil</text>
+    <text x="473" y="236" font-size="17" fill="#CBD5E1">EVIDENCE.C read-only "rb"<tspan x="473" dy="24">gateway (32-bit offsets) &amp;</tspan><tspan x="473" dy="24">HEXVIEW.C 77-col hex pager.</tspan></text>
+  </g>
+
+  <g id="p11-m3" data-pptx-bounds="854 136 378 174">
+    <rect x="854" y="136" width="378" height="174" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <text x="876" y="170" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#F59E0B">MEMBER 3 · MASM SCANNER</text>
+    <text x="876" y="204" font-size="24" font-weight="bold" fill="#E6EDF3">Emilia Gino</text>
+    <text x="876" y="236" font-size="17" fill="#CBD5E1">SCANNER.ASM, BITOPS.ASM &amp;<tspan x="876" dy="24">SIGSCAN.C (REPNE SCASB</tspan><tspan x="876" dy="24">engine, up to 9.74× speedup).</tspan></text>
+  </g>
+
+  <g id="p11-m4" data-pptx-bounds="48 330 378 174">
+    <rect x="48" y="330" width="378" height="174" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <text x="70" y="364" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#14B8A6">MEMBER 4 · FILE CARVING</text>
+    <text x="70" y="398" font-size="24" font-weight="bold" fill="#E6EDF3">Felix Abraham</text>
+    <text x="70" y="430" font-size="17" fill="#CBD5E1">CARVING.C structural header/<tspan x="70" dy="24">footer validation (BMP/JPG/PDF)</tspan><tspan x="70" dy="24">&amp; isolated RECOVER\ streaming.</tspan></text>
+  </g>
+
+  <g id="p11-m5" data-pptx-bounds="451 330 378 174">
+    <rect x="451" y="330" width="378" height="174" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <text x="473" y="364" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#F59E0B">MEMBER 5 · INTEGRITY ENGINE</text>
+    <text x="473" y="398" font-size="24" font-weight="bold" fill="#E6EDF3">Gauri Nandana</text>
+    <text x="473" y="430" font-size="17" fill="#CBD5E1">CRC16.ASM &amp; CRCMGR.C<tspan x="473" dy="24">(0xA001 register bit-loop, 2.08×</tspan><tspan x="473" dy="24">speedup, 0xBB3D vector pass).</tspan></text>
+  </g>
+
+  <g id="p11-m6" data-pptx-bounds="854 330 378 174">
+    <rect x="854" y="330" width="378" height="174" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <text x="876" y="364" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#14B8A6">MEMBER 6 · FAT12/16 &amp; QA</text>
+    <text x="876" y="398" font-size="24" font-weight="bold" fill="#E6EDF3">Gautham Krishna</text>
+    <text x="876" y="430" font-size="17" fill="#CBD5E1">FAT16.C BPB/deleted-0xE5<tspan x="876" dy="24">analysis, 20-case test suite &amp;</tspan><tspan x="876" dy="24">SHA-256 preservation proof.</tspan></text>
+  </g>
+
+  <g id="p11-conclusion" data-pptx-bounds="48 528 1184 136">
+    <rect x="48" y="528" width="1184" height="136" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="48" y="528" width="1184" height="4" rx="2" fill="url(#p11AccentBar)"/>
+    <use data-icon="tabler-outline/users" x="76" y="562" width="42" height="42" fill="#00D4FF"/>
+    <text x="136" y="584" font-size="26" font-weight="bold" fill="#E6EDF3">FORENSIX v1.0 — Authentic 16-Bit Systems &amp; Forensics Engineering</text>
+    <text x="136" y="622" font-family="Consolas, monospace" font-size="18" fill="#00D4FF">37.7 KB EXE  ·  <tspan fill="#14B8A6">20/20 Tests Passed</tspan>  ·  <tspan fill="#E6EDF3">100% SHA-256 Preserved</tspan>  ·  <tspan fill="#F59E0B">9.74× Peak MASM Speedup</tspan></text>
+  </g>
+
+  <g id="p11-footer" data-pptx-role="footer" data-pptx-bounds="48 682 1184 22" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">
+    <text x="48" y="698">FORENSIX v1.0  ·  Thank You — Live DOSBox Demo &amp; Q&amp;A</text>
+    <text x="1232" y="698" text-anchor="end">11 / 11</text>
+  </g>
+</svg>

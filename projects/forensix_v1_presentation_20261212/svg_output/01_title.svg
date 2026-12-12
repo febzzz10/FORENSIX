@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, sans-serif" data-pptx-page-role="cover">
+  <defs>
+    <linearGradient id="coverScrim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B111B" stop-opacity="0.94" />
+      <stop offset="52%" stop-color="#0B111B" stop-opacity="0.82" />
+      <stop offset="78%" stop-color="#0B111B" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#0B111B" stop-opacity="0.10" />
+    </linearGradient>
+    <linearGradient id="cyanAmberBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <rect id="p01-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B111B" />
+  <image id="p01-hero-img" data-pptx-role="background" href="../images/p01_cover.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" />
+  <rect id="p01-scrim" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#coverScrim)" />
+  <rect id="p01-top-accent" data-pptx-role="decoration" x="0" y="0" width="1280" height="4" fill="url(#cyanAmberBar)" />
+
+  <g id="p01-title-block" data-pptx-bounds="56 84 680 198">
+    <text x="56" y="108" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF" letter-spacing="2">[01/11]  16-BIT REAL-MODE MS-DOS FORENSICS</text>
+    <text x="56" y="178" font-size="56" font-weight="bold" fill="#E6EDF3">FORENSIX <tspan fill="#00D4FF">v1.0</tspan></text>
+    <rect x="56" y="196" width="160" height="4" rx="2" fill="url(#cyanAmberBar)" />
+    <text x="56" y="234" font-size="24" fill="#CBD5E1">Hybrid C &amp; Pure .8086 Assembly Digital Forensics<tspan x="56" dy="32">and File Carving Engine (<tspan font-family="Consolas, monospace" fill="#F59E0B">FORENSIX.EXE</tspan>)</tspan></text>
+  </g>
+
+  <g id="p01-toolchain-strip" data-pptx-bounds="56 306 670 84">
+    <rect x="56" y="306" width="670" height="84" rx="6" fill="#131C2B" fill-opacity="0.90" stroke="#1E2D42" stroke-width="1" />
+    <rect x="56" y="306" width="4" height="84" rx="2" fill="#00D4FF" />
+    <text x="76" y="338" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">TURBO C++ 3.00 (-ms -w)  ·  MASM 6.11 (.8086)  ·  TURBO LINK 5.0</text>
+    <text x="76" y="368" font-family="Consolas, monospace" font-size="16" fill="#94A3B8">37,748 B Binary  ·  SMALL Model (64 KB)  ·  DOSBox Staging 0.83.0</text>
+  </g>
+
+  <g id="p01-team-grid" data-pptx-bounds="56 420 670 232">
+    <text x="56" y="440" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#F59E0B" letter-spacing="1">PROJECT TEAM (6 MEMBERS)</text>
+    <rect x="56" y="454" width="324" height="54" rx="6" fill="#131C2B" fill-opacity="0.88" stroke="#1E2D42" stroke-width="1" />
+    <text x="72" y="478" font-size="20" font-weight="bold" fill="#E6EDF3">Febin Baiju</text>
+    <text x="72" y="498" font-family="Consolas, monospace" font-size="14" fill="#00D4FF">M1 · Project Lead &amp; Integration</text>
+
+    <rect x="396" y="454" width="330" height="54" rx="6" fill="#131C2B" fill-opacity="0.88" stroke="#1E2D42" stroke-width="1" />
+    <text x="412" y="478" font-size="20" font-weight="bold" fill="#E6EDF3">Gadha Anil</text>
+    <text x="412" y="498" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">M2 · Evidence Gateway &amp; Hex View</text>
+
+    <rect x="56" y="520" width="324" height="54" rx="6" fill="#131C2B" fill-opacity="0.88" stroke="#1E2D42" stroke-width="1" />
+    <text x="72" y="544" font-size="20" font-weight="bold" fill="#E6EDF3">Emilia Gino</text>
+    <text x="72" y="564" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">M3 · 8086 MASM Signature Scanner</text>
+
+    <rect x="396" y="520" width="330" height="54" rx="6" fill="#131C2B" fill-opacity="0.88" stroke="#1E2D42" stroke-width="1" />
+    <text x="412" y="544" font-size="20" font-weight="bold" fill="#E6EDF3">Felix Abraham</text>
+    <text x="412" y="564" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">M4 · Contiguous File Carving</text>
+
+    <rect x="56" y="586" width="324" height="54" rx="6" fill="#131C2B" fill-opacity="0.88" stroke="#1E2D42" stroke-width="1" />
+    <text x="72" y="610" font-size="20" font-weight="bold" fill="#E6EDF3">Gauri Nandana</text>
+    <text x="72" y="630" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">M5 · MASM CRC-16/ARC Integrity</text>
+
+    <rect x="396" y="586" width="330" height="54" rx="6" fill="#131C2B" fill-opacity="0.88" stroke="#1E2D42" stroke-width="1" />
+    <text x="412" y="610" font-size="20" font-weight="bold" fill="#E6EDF3">Gautham Krishna</text>
+    <text x="412" y="630" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">M6 · FAT12/16 &amp; QA Preservation</text>
+  </g>
+
+  <g id="p01-footer" data-pptx-role="footer" data-pptx-bounds="56 680 1168 24" font-family="Consolas, monospace" font-size="14">
+    <text x="56" y="698" fill="#94A3B8">FORENSIX v1.0  ·  16-Bit DOS Forensic Analysis &amp; File Carving</text>
+    <text x="1224" y="698" fill="#00D4FF" text-anchor="end">BUILD\FORENSIX.EXE</text>
+  </g>
+</svg>

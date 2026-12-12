@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="p05AccentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <rect id="p05-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B111B" />
+  <rect id="p05-top-bar" data-pptx-role="decoration" x="0" y="0" width="1280" height="3" fill="url(#p05AccentBar)" />
+
+  <g id="p05-header" data-pptx-bounds="48 30 1184 88">
+    <text x="48" y="52" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">[05/11]  BUILD PIPELINE</text>
+    <text x="48" y="98" font-size="40" font-weight="bold" fill="#E6EDF3">Toolchain &amp; 16-Bit Build Pipeline</text>
+    <line x1="48" y1="114" x2="1232" y2="114" stroke="#1E2D42" stroke-width="1" />
+  </g>
+
+  <g id="p05-diagram-stage" data-pptx-bounds="292 126 696 392">
+    <rect x="292" y="126" width="696" height="392" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <image href="../images/p05_build_pipeline.jpg" x="292" y="126" width="696" height="392" preserveAspectRatio="xMidYMid meet" />
+  </g>
+
+  <g id="p05-stage-1" data-pptx-bounds="48 534 378 134">
+    <rect x="48" y="534" width="378" height="134" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <rect x="48" y="534" width="378" height="3" fill="#00D4FF" />
+    <text x="68" y="566" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">1 · TURBO C++ 3.00 (TCC.EXE)</text>
+    <text x="68" y="598" font-size="18" fill="#CBD5E1">Compiles 9 ANSI C89 modules with<tspan x="68" dy="24" font-family="Consolas, monospace" fill="#E6EDF3">-ms -w</tspan><tspan> (SMALL model, 0 warnings).</tspan></text>
+    <text x="68" y="648" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">Output: 9× 16-bit OMF .OBJ files</text>
+  </g>
+
+  <g id="p05-stage-2" data-pptx-bounds="451 534 378 134">
+    <rect x="451" y="534" width="378" height="134" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <rect x="451" y="534" width="378" height="3" fill="#F59E0B" />
+    <text x="471" y="566" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#F59E0B">2 · MASM 6.11 (ML.EXE)</text>
+    <text x="471" y="598" font-size="18" fill="#CBD5E1">Assembles 3 pure .8086 kernels with<tspan x="471" dy="24" font-family="Consolas, monospace" fill="#E6EDF3">/c /Cx /Zm</tspan><tspan> (strict 8086 OMF).</tspan></text>
+    <text x="471" y="648" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">SCANNER · CRC16 · BITOPS (.OBJ)</text>
+  </g>
+
+  <g id="p05-stage-3" data-pptx-bounds="854 534 378 134">
+    <rect x="854" y="534" width="378" height="134" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1" />
+    <rect x="854" y="534" width="378" height="3" fill="#14B8A6" />
+    <text x="874" y="566" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#14B8A6">3 · TURBO LINK 5.0 (@LINK.RSP)</text>
+    <text x="874" y="598" font-size="18" fill="#CBD5E1">Response file bypasses DOS 127-char<tspan x="874" dy="24">limit → </tspan><tspan font-family="Consolas, monospace" fill="#F59E0B">FORENSIX.EXE</tspan><tspan> (37,748 B).</tspan></text>
+    <text x="874" y="648" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">Runs in DOSBox Staging 0.83.0</text>
+  </g>
+
+  <g id="p05-footer" data-pptx-role="footer" data-pptx-bounds="48 682 1184 22" fill="#94A3B8" font-family="Consolas, monospace" font-size="14">
+    <text x="48" y="698">FORENSIX v1.0  ·  16-Bit DOS Forensic Engine</text>
+    <text x="1232" y="698" text-anchor="end">05 / 11</text>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="p10AccentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="p10-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B111B"/>
+  <rect id="p10-top-bar" data-pptx-role="decoration" x="0" y="0" width="1280" height="3" fill="url(#p10AccentBar)"/>
+
+  <g id="p10-header" data-pptx-bounds="48 30 1184 88">
+    <text x="48" y="52" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">[10/11]  ROADMAP &amp; APPLICATIONS</text>
+    <text x="48" y="98" font-size="40" font-weight="bold" fill="#E6EDF3">Future Scope &amp; Real-World Applications</text>
+    <line x1="48" y1="114" x2="1232" y2="114" stroke="#1E2D42" stroke-width="1"/>
+  </g>
+
+  <g id="p10-roadmap" data-pptx-bounds="48 140 574 522">
+    <rect x="48" y="140" width="574" height="522" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="48" y="140" width="574" height="4" rx="2" fill="#00D4FF"/>
+    <use data-icon="tabler-outline/rocket" x="76" y="168" width="34" height="34" fill="#00D4FF"/>
+    <text x="124" y="194" font-size="26" font-weight="bold" fill="#E6EDF3">Future Technical Roadmap</text>
+
+    <text x="76" y="252" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">01 · FRAGMENTED &amp; EXPANDED CARVING</text>
+    <text x="76" y="280" font-size="18" fill="#CBD5E1">Extend carving to PNG, ZIP, and DOCX streams, plus<tspan x="76" dy="26">non-contiguous FAT cluster-chain reassembly.</tspan></text>
+    <line x1="76" y1="328" x2="594" y2="328" stroke="#1E2D42" stroke-width="1"/>
+
+    <text x="76" y="366" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">02 · CRYPTOGRAPHIC CHAIN-OF-CUSTODY</text>
+    <text x="76" y="394" font-size="18" fill="#CBD5E1">Upgrade beyond accidental-corruption CRC-16/ARC<tspan x="76" dy="26">to SHA-256 hashing and hardware write-blockers.</tspan></text>
+    <line x1="76" y1="442" x2="594" y2="442" stroke="#1E2D42" stroke-width="1"/>
+
+    <text x="76" y="480" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">03 · MODERN FILESYSTEM PARSERS</text>
+    <text x="76" y="508" font-size="18" fill="#CBD5E1">Port modular engine architecture to 32/64-bit targets<tspan x="76" dy="26">supporting FAT32, exFAT, NTFS, and ext4 volumes.</tspan></text>
+    <line x1="76" y1="556" x2="594" y2="556" stroke="#1E2D42" stroke-width="1"/>
+
+    <text x="76" y="594" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#14B8A6">04 · ENHANCED WORKBENCH TELEMETRY</text>
+    <text x="76" y="622" font-size="18" fill="#CBD5E1">Expand v1.1-gui with visual cluster heatmaps and<tspan x="76" dy="26">timeline export while keeping the DOS core intact.</tspan></text>
+  </g>
+
+  <g id="p10-apps" data-pptx-bounds="654 140 578 334">
+    <rect x="654" y="140" width="578" height="334" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="654" y="140" width="578" height="4" rx="2" fill="#14B8A6"/>
+    <use data-icon="tabler-outline/shield-lock" x="682" y="168" width="34" height="34" fill="#14B8A6"/>
+    <text x="730" y="194" font-size="26" font-weight="bold" fill="#E6EDF3">Real-World Applications</text>
+
+    <text x="682" y="248" font-size="20" font-weight="bold" fill="#E6EDF3">Cybersecurity &amp; Architecture Education</text>
+    <text x="682" y="274" font-size="18" fill="#94A3B8">Transparent teaching lab for real-mode memory, cdecl<tspan x="682" dy="24">ABI, FAT12/16 BPB layout, and byte-level carving.</tspan></text>
+
+    <text x="682" y="336" font-size="20" font-weight="bold" fill="#E6EDF3">Legacy &amp; Embedded Storage Triage</text>
+    <text x="682" y="362" font-size="18" fill="#94A3B8">Ultra-lean 37.7 KB static triage blueprint for legacy<tspan x="682" dy="24">DOS media, industrial controllers, and SD dumps.</tspan></text>
+
+    <text x="682" y="424" font-size="20" font-weight="bold" fill="#E6EDF3">Incident-Response &amp; CTF Training</text>
+    <text x="682" y="450" font-size="18" fill="#94A3B8">Deterministic 10-fixture suite for forensic lab drills.</text>
+  </g>
+
+  <g id="p10-scope-note" data-pptx-bounds="654 494 578 168">
+    <rect x="654" y="494" width="578" height="168" rx="6" fill="#131C2B" stroke="#F59E0B" stroke-width="1"/>
+    <rect x="654" y="494" width="4" height="168" rx="2" fill="#F59E0B"/>
+    <text x="678" y="528" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#F59E0B">HONEST v1.0 SCOPE BOUNDARY</text>
+    <text x="678" y="560" font-size="18" fill="#CBD5E1">Static read-only images only; contiguous BMP/JPEG/PDF<tspan x="678" dy="26">carving; CRC-16/ARC checks accidental corruption only</tspan><tspan x="678" dy="26">(never presented as cryptographic authentication).</tspan></text>
+  </g>
+
+  <g id="p10-footer" data-pptx-role="footer" data-pptx-bounds="48 682 1184 22" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">
+    <text x="48" y="698">FORENSIX v1.0  ·  16-Bit DOS Forensic Engine</text>
+    <text x="1232" y="698" text-anchor="end">10 / 11</text>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="p08AccentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="p08-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B111B"/>
+  <rect id="p08-top-bar" data-pptx-role="decoration" x="0" y="0" width="1280" height="3" fill="url(#p08AccentBar)"/>
+
+  <g id="p08-header" data-pptx-bounds="48 30 1184 88">
+    <text x="48" y="52" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">[08/11]  INTERFACE &amp; EXECUTION FLOW</text>
+    <text x="48" y="98" font-size="40" font-weight="bold" fill="#E6EDF3">80×25 DOS CLI &amp; Live DEMO.IMG Output</text>
+    <line x1="48" y1="114" x2="1232" y2="114" stroke="#1E2D42" stroke-width="1"/>
+  </g>
+
+  <g id="p08-terminal" data-pptx-bounds="48 138 712 526">
+    <rect x="48" y="138" width="712" height="526" rx="6" fill="#060A10" stroke="#00D4FF" stroke-width="1"/>
+    <rect x="48" y="138" width="712" height="34" rx="6" fill="#131C2B"/>
+    <circle cx="72" cy="155" r="5" fill="#F59E0B"/>
+    <circle cx="90" cy="155" r="5" fill="#14B8A6"/>
+    <circle cx="108" cy="155" r="5" fill="#00D4FF"/>
+    <text x="130" y="160" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">DOSBox Staging 0.83.0  —  D:\BUILD\FORENSIX.EXE</text>
+
+    <text x="68" y="202" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#00D4FF">==============================================================</text>
+    <text x="68" y="224" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#E6EDF3"> FORENSIX v1.0 - Hybrid C &amp; 8086 MASM Forensics (16-Bit DOS)</text>
+    <text x="68" y="246" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#00D4FF">==============================================================</text>
+    <text x="68" y="270" font-family="Consolas, monospace" font-size="15" fill="#14B8A6"> Evidence : TESTDATA\DEMO.IMG (131,072 B | FAT12 | 0x9836)</text>
+    <text x="68" y="294" font-family="Consolas, monospace" font-size="15" fill="#94A3B8">--------------------------------------------------------------</text>
+    <text x="68" y="318" font-family="Consolas, monospace" font-size="15" fill="#E6EDF3"> 1. Evidence Management     (Open / Metadata / Close)<tspan x="68" dy="22"> 2. Hexadecimal Analyzer    (Dump / Search / 77-Col Pager)</tspan><tspan x="68" dy="22"> 3. Signature Scanner       (8086 MASM SCANNER.ASM)</tspan><tspan x="68" dy="22"> 4. File Recovery           (BMP / JPEG / PDF -&gt; RECOVER\)</tspan><tspan x="68" dy="22"> 5. Integrity Verification  (8086 MASM CRC-16/ARC 0xA001)</tspan><tspan x="68" dy="22"> 6. FAT Filesystem Analysis (FAT12/16 BPB &amp; Deleted 0xE5)</tspan><tspan x="68" dy="22"> 7. Generate Report         (Export to REPORTS\*.TXT)</tspan><tspan x="68" dy="22"> 8. Exit</tspan></text>
+    <text x="68" y="502" font-family="Consolas, monospace" font-size="15" fill="#94A3B8">--------------------------------------------------------------</text>
+    <text x="68" y="528" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#F59E0B">&gt; DEMO.IMG VERIFIED SESSION OUTPUT:</text>
+    <text x="68" y="554" font-family="Consolas, monospace" font-size="14" fill="#CBD5E1">  [SCAN]   4 hits | 0x0628 BM rejected (CARVE_INVALID_HDR)<tspan x="68" dy="22" fill="#14B8A6">  [CARVE]  REC_0001.BMP (246 B) · REC_0002.JPG · REC_0003.PDF</tspan><tspan x="68" dy="22" fill="#00D4FF">  [FAT12]  249 clusters | ?ECRET.PDF FREE | ?VERWRT.BIN OVERWRT</tspan><tspan x="68" dy="22" fill="#94A3B8">  [REPORT] Saved REPORTS\DEMO_RPT.TXT (6 sections + CRCs)</tspan></text>
+  </g>
+
+  <g id="p08-step-1" data-pptx-bounds="788 138 444 118">
+    <rect x="788" y="138" width="444" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="788" y="138" width="4" height="118" rx="2" fill="#00D4FF"/>
+    <text x="810" y="170" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">STEP 01 · LOAD &amp; GUARD</text>
+    <text x="810" y="200" font-size="18" fill="#CBD5E1">Opens image in strict "rb" mode.<tspan x="810" dy="24">Options 2–7 stay locked until loaded.</tspan></text>
+  </g>
+
+  <g id="p08-step-2" data-pptx-bounds="788 274 444 118">
+    <rect x="788" y="274" width="444" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="788" y="274" width="4" height="118" rx="2" fill="#F59E0B"/>
+    <text x="810" y="306" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#F59E0B">STEP 02 · SCAN &amp; CARVE</text>
+    <text x="810" y="336" font-size="18" fill="#CBD5E1">MASM scans 4 KB chunks; CARVING.C<tspan x="810" dy="24">validates headers and writes RECOVER\.</tspan></text>
+  </g>
+
+  <g id="p08-step-3" data-pptx-bounds="788 410 444 118">
+    <rect x="788" y="410" width="444" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="788" y="410" width="4" height="118" rx="2" fill="#14B8A6"/>
+    <text x="810" y="442" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#14B8A6">STEP 03 · CRC-16 &amp; FAT12/16</text>
+    <text x="810" y="472" font-size="18" fill="#CBD5E1">Computes 0xA001 checksum and flags<tspan x="810" dy="24">deleted 0xE5 clusters as FREE/USED.</tspan></text>
+  </g>
+
+  <g id="p08-step-4" data-pptx-bounds="788 546 444 118">
+    <rect x="788" y="546" width="444" height="118" rx="6" fill="#131C2B" stroke="#1E2D42" stroke-width="1"/>
+    <rect x="788" y="546" width="4" height="118" rx="2" fill="#00D4FF"/>
+    <text x="810" y="578" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#00D4FF">STEP 04 · REPORT &amp; WORKBENCH</text>
+    <text x="810" y="608" font-size="18" fill="#CBD5E1">Exports timestamped .TXT report; optional<tspan x="810" dy="24">v1.1-gui bridges live DOSBox execution.</tspan></text>
+  </g>
+
+  <g id="p08-footer" data-pptx-role="footer" data-pptx-bounds="48 682 1184 22" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">
+    <text x="48" y="698">FORENSIX v1.0  ·  16-Bit DOS Forensic Engine</text>
+    <text x="1232" y="698" text-anchor="end">08 / 11</text>
+  </g>
+</svg>
