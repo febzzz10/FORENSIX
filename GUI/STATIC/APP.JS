@@ -58,6 +58,7 @@ function setBusy(on) {
   $("progressBar").classList.toggle("active", on);
   const hasEv = !!state.activeImage;
   $("btnOpenImg").disabled = on;
+  $("btnAcquireUsb").disabled = on;
   $("btnFullRun").disabled = on || !hasEv;
   $("btnTopBench").disabled = on;
   $("btnTopExport").disabled = on || !hasEv;
@@ -108,7 +109,12 @@ async function apiPost(url, payload) {
     const data = await resp.json();
     if (data.console) logConsole(data.console);
     if (data.integrity && data.integrity.sha256_after) updateIntegrity(data.integrity);
-    if (!resp.ok || !data.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+    if (!resp.ok || !data.ok) {
+      const msg = data.error || `HTTP ${resp.status}`;
+      logConsole({ dosbox_cmd: url, command: "ERROR", returncode: resp.status, elapsed_ms: 0, raw_stdout: msg });
+      $("consoleLastMeta").textContent = `ERROR: ${msg}`;
+      throw new Error(msg);
+    }
     return data;
   } finally {
     setBusy(false);
@@ -910,6 +916,18 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
 document.querySelectorAll(".btab").forEach((t) => t.addEventListener("click", () => switchBottomTab(t.dataset.btab)));
 
 $("btnOpenImg").addEventListener("click", () => openEvidence($("evidenceSelect").value));
+$("btnAcquireUsb").addEventListener("click", async () => {
+  try {
+    const d = await apiPost("/api/usb/acquire", { drive: "E", out_name: "USB01.IMG" });
+    await refreshWorkspace();
+    $("evidenceSelect").value = d.image;
+    await openEvidence(d.image);
+    await runFullAnalysis();
+    switchTab("carving");
+  } catch (err) {
+    $("consoleLastMeta").textContent = `USB Acquire Error: ${err.message}`;
+  }
+});
 $("btnFullRun").addEventListener("click", runFullAnalysis);
 $("btnTopExport").addEventListener("click", async () => { await runFullAnalysis(); switchTab("report"); });
 $("btnTopBench").addEventListener("click", async () => {

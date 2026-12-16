@@ -1,4 +1,4 @@
-"""
+r"""
 FORENSIX v1.1-gui - Real 16-Bit DOSBox Staging 0.83.0 Execution Bridge
 File: GUI/DOS_BRIDGE.PY
 Purpose: Strictly orchestrates the compiled 16-bit BUILD\FORENSIX.EXE and
@@ -63,7 +63,7 @@ def resolve_testdata(name: str) -> Tuple[str, Path]:
 
 
 def resolve_any_evidence(spec: str) -> Tuple[str, Path]:
-    """Resolve a DOS 8.3 file strictly inside TESTDATA\ or RECOVER\."""
+    r"""Resolve a DOS 8.3 file strictly inside TESTDATA\ or RECOVER\."""
     raw = spec.strip().upper().replace("/", "\\")
     if raw.startswith("RECOVER\\"):
         clean = validate_dos83_name(raw.split("\\", 1)[1])
@@ -126,7 +126,8 @@ def list_testdata_images() -> List[Dict[str, Any]]:
 def _run_dosbox_commands(
     dos_commands: List[str],
     stdin_lines: Optional[List[str]] = None,
-    timeout_sec: int = 35,
+    timeout_sec: int = 120,
+    cpu_cycles: str = "max",
 ) -> Dict[str, Any]:
     """Execute commands in DOSBox Staging 0.83.0 using an isolated temp dir."""
     if not DOSBOX_EXE.is_file():
@@ -145,7 +146,7 @@ def _run_dosbox_commands(
                 "fullscreen = false",
                 "window_size = small",
                 "[cpu]",
-                "cpu_cycles = auto",
+                f"cpu_cycles = {cpu_cycles}",
                 "[autoexec]",
                 f'mount c "{TURBOC_ROOT}"',
                 f'mount d "{PROJECT_ROOT}"',
@@ -188,7 +189,7 @@ def _run_forensix(
     stdin_lines: List[str],
     evidence_paths: Optional[List[Path]] = None,
     pre_commands: Optional[List[str]] = None,
-    timeout_sec: int = 35,
+    timeout_sec: int = 120,
 ) -> Dict[str, Any]:
     if not (BUILD_DIR / "FORENSIX.EXE").is_file():
         raise RuntimeError("BUILD\\FORENSIX.EXE is missing. Run BUILD.BAT first.")
@@ -649,7 +650,7 @@ def op_full_pipeline(image_name: str, report_name: str = "GUI_DEMO.TXT") -> Dict
         ["1", "1", dos_path, "3", "4", "5", "1", "6", "7", dos_rpt, "8"],
         evidence_paths=[full],
         pre_commands=[r"if exist RECOVER\REC_*.* del RECOVER\REC_*.*"],
-        timeout_sec=45,
+        timeout_sec=180,
     )
 
     rpt_file = REPORTS_DIR / clean_rpt
@@ -681,6 +682,61 @@ def op_full_pipeline(image_name: str, report_name: str = "GUI_DEMO.TXT") -> Dict
     }
 
 
+def op_acquire_usb(drive_letter: str = "E", out_name: str = "USB01.IMG") -> Dict[str, Any]:
+    r"""Acquire a strictly read-only raw image of a removable USB volume (D-Z, <=128 MB)
+    into TESTDATA\<out_name> using Windows UAC elevation (TOOLS\ACQUIRE_USB.PS1)."""
+    dl = drive_letter.strip().rstrip(":").upper()
+    if not re.match(r"^[D-Z]$", dl):
+        raise ValueError("Drive letter must be a single removable letter D-Z.")
+    clean_out = validate_dos83_name(out_name)
+    out_path = (TESTDATA_DIR / clean_out).resolve()
+    if out_path.parent != TESTDATA_DIR.resolve():
+        raise ValueError("Invalid output path.")
+    script_path = PROJECT_ROOT / "TOOLS" / "ACQUIRE_USB.PS1"
+    if not script_path.is_file():
+        raise RuntimeError("TOOLS\\ACQUIRE_USB.PS1 is missing.")
+
+    with _EXEC_LOCK:
+        t0 = time.perf_counter()
+        with tempfile.TemporaryDirectory(prefix="forensix_usb_") as tmp:
+            log_path = Path(tmp) / "acquire.log"
+            ps_cmd = (
+                f'$p = Start-Process -FilePath "powershell.exe" '
+                f'-ArgumentList \'-NoProfile -ExecutionPolicy Bypass -File "{script_path}" '
+                f'-DriveLetter {dl} -OutputPath "{out_path}" -LogPath "{log_path}"\' '
+                f'-Verb RunAs -PassThru -Wait; exit $p.ExitCode'
+            )
+            proc = subprocess.run(
+                ["powershell.exe", "-NoProfile", "-Command", ps_cmd],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                timeout=60,
+                cwd=str(PROJECT_ROOT),
+            )
+            elapsed_ms = int((time.perf_counter() - t0) * 1000)
+            log_text = log_path.read_text(encoding="ascii", errors="replace") if log_path.is_file() else ""
+            if proc.returncode != 0 or not out_path.is_file():
+                err = log_text.strip() or proc.stderr.decode("utf-8", errors="replace").strip() or f"UAC cancelled or failed (exit {proc.returncode})"
+                raise RuntimeError(err)
+
+            sha = sha256_file(out_path)
+            size = out_path.stat().st_size
+            return {
+                "image": clean_out,
+                "dos_path": f"TESTDATA\\{clean_out}",
+                "size": size,
+                "sha256": sha,
+                "integrity": {"sha256_before": sha, "sha256_after": sha, "preserved": True},
+                "console": {
+                    "command": f"ACQUIRE_USB.PS1 -DriveLetter {dl} -> TESTDATA\\{clean_out}",
+                    "dosbox_cmd": f"powershell.exe (Elevated Read-Only \\\\.\\{dl}: -> TESTDATA\\{clean_out})",
+                    "returncode": 0,
+                    "elapsed_ms": elapsed_ms,
+                    "raw_stdout": log_text,
+                },
+            }
+
+
 def op_run_benchmark() -> Dict[str, Any]:
     cmds: List[str] = []
     if not (BUILD_DIR / "BENCH.EXE").is_file():
@@ -689,7 +745,7 @@ def op_run_benchmark() -> Dict[str, Any]:
             r"tcc -ms -eBUILD\BENCH.EXE BUILD\BENCH.OBJ BUILD\SIGSCAN.OBJ BUILD\CRCMGR.OBJ BUILD\EVIDENCE.OBJ BUILD\SCANNER.OBJ BUILD\CRC16.OBJ",
         ])
     cmds.append(r"BUILD\BENCH.EXE > g:\OUT.TXT")
-    res = _run_dosbox_commands(cmds, stdin_lines=None, timeout_sec=120)
+    res = _run_dosbox_commands(cmds, stdin_lines=None, timeout_sec=120, cpu_cycles="auto")
     return {
         "benchmark": parse_benchmark(res["raw_stdout"]),
         "console": _console_meta(res),

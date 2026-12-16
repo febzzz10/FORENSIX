@@ -9,6 +9,9 @@ setlocal
 set "PORT=8765"
 set "URL=http://127.0.0.1:%PORT%"
 
+echo [FORENSIX-GUI] Stopping any previous Workbench server instance...
+powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -like '*GUI\SERVER.PY*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }" >nul 2>&1
+
 echo [FORENSIX-GUI] Starting local Forensic Workbench server on %URL%...
 start "FORENSIX Workbench Server" /min python "%~dp0GUI\SERVER.PY" --host 127.0.0.1 --port %PORT%
 

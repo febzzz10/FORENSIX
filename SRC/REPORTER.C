@@ -261,7 +261,8 @@ int rpt_generate_file(const ReportBundle *bundle, const char *out_path)
                         bundle->fat_entries[i].file_size,
                         bundle->fat_entries[i].is_deleted ?
                             fat_cluster_status_str(bundle->fat_entries[i].clus_status) :
-                            "ALLOCATED (active chain)");
+                            ((bundle->fat_entries[i].clus_status == FAT_CLUS_ALLOC) ?
+                                "ALLOCATED (active chain)" : "UNALLOCATED / ZERO"));
             }
         }
     }

@@ -12,9 +12,8 @@
 #include <string.h>
 #include "FAT.H"
 
-/* Small buffers in DGROUP (never loads full FAT/root dir or spikes stack) */
+/* Small 512-byte sector buffer in DGROUP (never loads full FAT/root dir) */
 static BYTE g_fat_sec[512];
-static FatDirEntry g_fat_entries[32];
 
 static WORD fat_u16_le(const BYTE *p)
 {
@@ -431,39 +430,4 @@ void fat_print_entries(const FatDirEntry *entries, WORD count)
     printf(" Forensic Notice: A 0xE5 deleted entry is a candidate only; recoverability\n");
     printf(" is NOT guaranteed due to overwritten clusters or fragmentation.\n");
     printf("-----------------------------------------------------------------------------\n");
-}
-
-int fat_analyze_evidence(
-    EvidenceCtx *ctx,
-    FatSummary  *summary,
-    int          print_details)
-{
-    FatBpb bpb;
-    WORD   ent_count;
-    int    rc;
-
-    if (summary != NULL) {
-        memset(summary, 0, sizeof(FatSummary));
-    }
-
-    rc = fat_parse_bpb(ctx, &bpb);
-    if (rc != FX_OK) {
-        if (print_details) {
-            printf("[FAT16] Evidence is not a valid FAT12/FAT16 volume (rc=%d).\n", rc);
-        }
-        return rc;
-    }
-
-    ent_count = 0U;
-    rc = fat_scan_root_dir(ctx, &bpb, g_fat_entries, 32U, &ent_count, summary);
-    if (rc != FX_OK) {
-        return rc;
-    }
-
-    if (print_details) {
-        fat_print_bpb(&bpb);
-        fat_print_entries(g_fat_entries, ent_count);
-    }
-
-    return FX_OK;
 }

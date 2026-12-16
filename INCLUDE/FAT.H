@@ -84,14 +84,6 @@ int fat_scan_root_dir(
     FatSummary   *summary
 );
 
-/* High-level FAT12/FAT16 analysis entry point (populates FatSummary and
- * optionally prints BPB geometry, root entries, and honest limitations). */
-int fat_analyze_evidence(
-    EvidenceCtx *ctx,
-    FatSummary  *summary,
-    int          print_details
-);
-
 /* Human-readable starting-cluster status string. */
 const char *fat_cluster_status_str(BYTE clus_status);
 

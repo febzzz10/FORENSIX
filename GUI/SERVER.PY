@@ -1,4 +1,4 @@
-"""
+r"""
 FORENSIX v1.1-gui - Zero-Dependency Local Forensic Workbench Server
 File: GUI/SERVER.PY
 Purpose: Serves the dark-themed Forensic Workbench UI on 127.0.0.1 and
@@ -39,12 +39,15 @@ class ForensixHandler(BaseHTTPRequestHandler):
 
     def _send_json(self, payload: Dict[str, Any], status: int = HTTPStatus.OK) -> None:
         body = json.dumps(payload).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
 
     def _send_file(self, path: Path, as_download: bool = False) -> None:
         if not path.is_file():
@@ -54,14 +57,17 @@ class ForensixHandler(BaseHTTPRequestHandler):
         ctype, _ = mimetypes.guess_type(str(path))
         if not ctype:
             ctype = "application/octet-stream"
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
-        if as_download:
-            self.send_header("Content-Disposition", f'attachment; filename="{path.name}"')
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            if as_download:
+                self.send_header("Content-Disposition", f'attachment; filename="{path.name}"')
+            self.end_headers()
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
 
     def _read_json_body(self) -> Dict[str, Any]:
         length = int(self.headers.get("Content-Length", "0"))
@@ -195,6 +201,14 @@ class ForensixHandler(BaseHTTPRequestHandler):
                 data = bridge.op_full_pipeline(
                     body.get("image", ""),
                     body.get("report_name", "GUI_DEMO.TXT"),
+                )
+                self._send_json({"ok": True, **data})
+                return
+
+            if route == "/api/usb/acquire":
+                data = bridge.op_acquire_usb(
+                    body.get("drive", "E"),
+                    body.get("out_name", "USB01.IMG"),
                 )
                 self._send_json({"ok": True, **data})
                 return
